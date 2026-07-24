@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>تفاصيل الكورس ومشاهدة الدروس | منصة ناجح - الإعدادي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== RESET & ROOT ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sky-top: #4fc3f7;
+            --sky-mid: #7bd9f0;
+            --sky-bottom: #ffe29a;
+            --sun: #ffc93c;
+            --grape: #6c4ab6;
+            --grape-dark: #4a3080;
+            --coral: #ff6f61;
+            --mint: #3ddc97;
+            --cream: #fffdf6;
+            --ink: #2e2350;
+            --shadow: 0 12px 30px rgba(46, 35, 80, .18);
+            --radius: 28px;
+            --radius-sm: 16px;
+            --transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .display {
+            font-family: 'Baloo Bhaijaan 2', sans-serif;
+            color: var(--grape-dark);
+            margin: 0;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; margin: 0; padding: 0; }
+        img, svg { display: block; max-width: 100%; }
+        button { font-family: inherit; cursor: pointer; border: none; }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .bg-animation .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.2;
+            animation: orbFloat 18s ease-in-out infinite alternate;
+        }
+        .bg-animation .orb:nth-child(1) {
+            width: 600px;
+            height: 600px;
+            background: #6C63FF;
+            top: -10%;
+            left: -10%;
+            animation-duration: 22s;
+        }
+        .bg-animation .orb:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            background: #00D4FF;
+            bottom: -10%;
+            right: -10%;
+            animation-duration: 26s;
+            animation-delay: -5s;
+        }
+        .bg-animation .orb:nth-child(3) {
+            width: 400px;
+            height: 400px;
+            background: #FFD166;
+            top: 40%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-duration: 30s;
+            animation-delay: -10s;
+            opacity: 0.1;
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(80px, -60px) scale(1.2); }
+        }
+
+        /* ===== FLOATING ICONS ===== */
+        .floating-icons {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .floating-icons i {
+            position: absolute;
+            color: rgba(108, 99, 255, 0.06);
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            animation: floatAround 14s infinite ease-in-out;
+        }
+        @keyframes floatAround {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-30px) rotate(12deg); opacity: 0.6; }
+            100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+        }
+        .floating-icons i:nth-child(1) { top: 12%; left: 5%; animation-duration: 16s; }
+        .floating-icons i:nth-child(2) { top: 25%; right: 8%; animation-duration: 13s; animation-delay: 2s; }
+        .floating-icons i:nth-child(3) { bottom: 20%; left: 12%; animation-duration: 18s; }
+        .floating-icons i:nth-child(4) { bottom: 30%; right: 15%; animation-duration: 15s; animation-delay: 1s; }
+        .floating-icons i:nth-child(5) { top: 60%; left: 40%; animation-duration: 20s; }
+        .floating-icons i:nth-child(6) { top: 10%; right: 25%; animation-duration: 12s; }
+        .floating-icons i:nth-child(7) { bottom: 45%; left: 70%; animation-duration: 17s; }
+
+        @keyframes floatIcon {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 5%;
+            background: rgba(255, 253, 246, .85);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(108, 74, 182, .08);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--grape-dark);
+            font-family: 'Baloo Bhaijaan 2', sans-serif;
+            text-decoration: none;
+        }
+        .logo .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--coral);
+        }
+        .back-link {
+            color: var(--grape);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-right: auto;
+        }
+        .back-link:hover {
+            color: var(--coral);
+            transform: translateX(-6px);
+        }
+        .subscription-badge {
+            background: rgba(108, 74, 182, 0.12);
+            border: 2px solid var(--grape);
+            border-radius: 40px;
+            padding: 6px 16px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--grape-dark);
+            white-space: nowrap;
+        }
+        .subscription-badge i { color: var(--coral); }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logout-btn {
+            background: var(--coral);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 0 #d1483c;
+        }
+        .logout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 0 #d1483c;
+        }
+        .logout-btn:active {
+            transform: translateY(0px);
+            box-shadow: 0 2px 0 #d1483c;
+        }
+
+        /* ===== HERO ===== */
+        .hero-section {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 40px 20px 30px;
+            background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 60%, transparent 100%);
+        }
+        .hero-section h1 {
+            font-size: clamp(1.6rem, 7vw, 2.4rem);
+            font-weight: 900;
+            color: var(--grape-dark);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .hero-section h1 i { color: var(--coral); }
+        .hero-section p {
+            color: var(--ink);
+            margin-top: 12px;
+            font-size: clamp(0.9rem, 4vw, 1.1rem);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 500;
+        }
+        .subscription-info {
+            background: rgba(255, 255, 255, .55);
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 22px;
+            margin-top: 20px;
+            border: 2px solid var(--grape);
+            font-size: clamp(0.75rem, 3.5vw, 0.9rem);
+            flex-wrap: wrap;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            font-weight: 700;
+        }
+        .subscription-info i { color: var(--coral); }
+
+        /* ===== LESSONS GRID ===== */
+        .courses-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .lesson-card {
+            background: #fff;
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            border: 3px solid transparent;
+        }
+        .lesson-card:hover {
+            transform: translateY(-10px) rotate(-1deg);
+            box-shadow: 0 22px 40px rgba(46, 35, 80, .22);
+            border-color: var(--coral);
+        }
+        .thumbnail {
+            height: 180px;
+            background: linear-gradient(135deg, var(--sky-top), var(--grape));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .thumbnail i {
+            font-size: clamp(2.5rem, 8vw, 3.5rem);
+            color: rgba(255, 255, 255, 0.8);
+            transition: var(--transition);
+        }
+        .lesson-card:hover .thumbnail i {
+            transform: scale(1.15);
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+        .play-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .lesson-card:hover .play-overlay { opacity: 1; }
+        .play-overlay i {
+            font-size: 2.8rem;
+            color: white;
+            background: var(--coral);
+            border-radius: 50%;
+            padding: 14px;
+            box-shadow: 0 8px 30px rgba(255, 111, 97, 0.4);
+        }
+        .card-content {
+            padding: 20px 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-content h3 {
+            font-size: clamp(1.1rem, 5vw, 1.25rem);
+            margin-bottom: 8px;
+            color: var(--grape-dark);
+        }
+        .card-content p {
+            color: #5b527a;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+        .watch-btn, .details-btn {
+            flex: 1;
+            min-width: 80px;
+            border: none;
+            padding: 10px 6px;
+            border-radius: 40px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.85rem;
+        }
+        .watch-btn {
+            background: var(--coral);
+            color: #fff;
+            box-shadow: 0 4px 0 #d1483c;
+        }
+        .watch-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 0 #d1483c;
+        }
+        .watch-btn:active {
+            transform: translateY(0px);
+            box-shadow: 0 2px 0 #d1483c;
+        }
+        .details-btn {
+            background: rgba(108, 74, 182, 0.08);
+            color: var(--grape);
+            border: 2px solid var(--grape);
+        }
+        .details-btn:hover {
+            background: var(--grape);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* ===== MODALS ===== */
+        .video-modal, .details-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .modal-container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--cream);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 4px solid var(--coral);
+            animation: fadeScale 0.3s ease;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        }
+        .details-modal .modal-container { max-width: 500px; }
+        @keyframes fadeScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            background: var(--grape);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .modal-header h3 {
+            font-size: 1.2rem;
+            color: #fff;
+            font-family: 'Baloo Bhaijaan 2', sans-serif;
+        }
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+            line-height: 1;
+            padding: 0 6px;
+        }
+        .close-modal:hover {
+            transform: rotate(90deg);
+            color: #fff;
+        }
+        .video-wrapper {
+            width: 100%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 300px;
+            position: relative;
+        }
+        video {
+            width: 100%;
+            max-height: 70vh;
+            outline: none;
+            background: #000;
+        }
+        .modal-footer {
+            padding: 12px 20px;
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--grape-dark);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .details-content {
+            padding: 24px;
+            line-height: 1.8;
+            color: var(--ink);
+        }
+        .details-content hr {
+            border-color: rgba(108, 74, 182, 0.15);
+            margin: 16px 0;
+        }
+        .details-content .info-row {
+            background: rgba(108, 74, 182, 0.06);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+            border: 1px solid rgba(108, 74, 182, 0.1);
+        }
+        .details-content .info-row i { color: var(--coral); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 550px) {
+            .button-group { flex-direction: column; }
+            header { justify-content: center; padding: 12px 4%; }
+            .back-link { margin-right: auto; font-size: 0.85rem; }
+            .subscription-badge { font-size: 0.65rem; padding: 4px 12px; }
+            .courses-grid { grid-template-columns: 1fr; padding: 0 12px; }
+            .modal-container { border-radius: var(--radius-sm); }
+            .user-info .logout-btn { font-size: 0.75rem; padding: 6px 12px; }
+        }
+        @media (min-width: 551px) and (max-width: 900px) {
+            .courses-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== BACKGROUND ===== -->
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- ===== FLOATING ICONS ===== -->
+    <div class="floating-icons">
+        <i class="fas fa-calculator"></i>
+        <i class="fas fa-flask"></i>
+        <i class="fas fa-language"></i>
+        <i class="fas fa-globe"></i>
+        <i class="fas fa-laptop-code"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-brain"></i>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <a href="index.html" class="logo">
+            <span class="dot"></span> ناجح
+        </a>
+
+        <a href="courses.html" class="back-link">
+            <i class="fas fa-arrow-right"></i> العودة للكورسات
+        </a>
+
+        <div class="subscription-badge">
+            <i class="fas fa-info-circle"></i>
+            <span>يتطلب اشتراك</span>
+        </div>
+
+        <div class="user-info" id="userInfoArea">
+            <span style="color:var(--grape-dark);font-weight:700;">
+                <i class="fas fa-user"></i> مستخدم
+            </span>
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> خروج
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero-section">
+        <h1>
+            <i class="fas fa-play-circle"></i>
+            <span id="courseTitle">[اسم المادة] - الصف الثالث الإعدادي</span>
+        </h1>
+        <p id="courseDesc">استكشف الدروس التفاعلية المصممة خصيصاً لطلاب الصف الثالث الإعدادي في جميع المواد الدراسية.</p>
+        <div class="subscription-info">
+            <i class="fas fa-id-card"></i>
+            <span id="planText">🔐 يُطلب اشتراك نشط لمشاهدة الدروس</span>
+        </div>
+    </section>
+
+    <!-- ===== LESSONS GRID ===== -->
+    <div id="lessonsContainer" class="courses-grid">
+        <!-- سيتم عرض الدروس هنا بواسطة JavaScript -->
+    </div>
+
+    <!-- ===== VIDEO MODAL ===== -->
+    <div id="videoModal" class="video-modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modalLessonTitle">عنوان الدرس</h3>
+                <button class="close-modal" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="video-wrapper">
+                <video id="videoPlayer" controls controlsList="nodownload">
+                    <source src="" type="video/mp4">
+                    متصفحك لا يدعم تشغيل الفيديو.
+                </video>
+            </div>
+            <div class="modal-footer">
+                <i class="fas fa-info-circle"></i> هذا الفيديو محمي بحقوق المنصة. اشتراكك النشط يسمح بالمشاهدة.
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DETAILS MODAL ===== -->
+    <div id="detailsModal" class="details-modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="detailsModalTitle">تفاصيل الدرس</h3>
+                <button class="close-modal" id="closeDetailsBtn">&times;</button>
+            </div>
+            <div class="details-content" id="detailsContent">
+                <!-- سيتم ملء المحتوى بواسطة JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================================================================
+        //  🚀 PURE FRONTEND - READY FOR BACKEND INTEGRATION
+        //  👨‍💻 FOR BACKEND DEVELOPER:
+        //  1. Replace the sampleData with your API response.
+        //  2. Implement the logic for playLesson() and openLessonDetails().
+        //  3. Handle authentication and enrollment status.
+        // ================================================================
+
+        // ===== SAMPLE DATA (Replace with API response) =====
+        // This is a generic structure for ANY subject (Math, Science, Arabic, English, etc.)
+        const sampleCourse = {
+            id: 1,
+            title: "الرياضيات - الصف الثالث الإعدادي",
+            description: "تعمق في الجبر، الهندسة، الإحصاء، والتفكير المنطقي من خلال دروس تفاعلية مدعومة بالذكاء الاصطناعي.",
+            sections: [
+                {
+                    id: 1,
+                    title: "الوحدة الأولى: الجبر",
+                    lessons: [
+                        {
+                            id: 1,
+                            title: "المعادلات الخطية",
+                            description: "تعلم حل المعادلات الخطية من الدرجة الأولى بأنواعها المختلفة.",
+                            videoUrl: "https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_1mb.mp4"
+                        },
+                        {
+                            id: 2,
+                            title: "المتباينات الخطية",
+                            description: "فهم المتباينات وكيفية حلها وتمثيلها بيانياً.",
+                            videoUrl: "https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_1mb.mp4"
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "الوحدة الثانية: الهندسة",
+                    lessons: [
+                        {
+                            id: 3,
+                            title: "المثلثات المتشابهة",
+                            description: "خصائص المثلثات المتشابهة وقوانين التشابه.",
+                            videoUrl: "https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_1mb.mp4"
+                        },
+                        {
+                            id: 4,
+                            title: "الدائرة وخصائصها",
+                            description: "دراسة الدائرة، الأوتار، المماسات، والزوايا المحيطية.",
+                            videoUrl: "https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_1mb.mp4"
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // ===== RENDER LESSONS =====
+        function renderLessons(course) {
+            const container = document.getElementById('lessonsContainer');
+
+            if (!course || !course.sections || course.sections.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column:1/-1; text-align:center; padding:60px 20px; background:#fff; border-radius:var(--radius); box-shadow:var(--shadow);">
+                        <i class="fas fa-book-open" style="font-size:3rem; color:var(--coral); margin-bottom:16px; display:block;"></i>
+                        <h3 style="font-size:1.4rem; color:var(--grape-dark);">لا توجد دروس متاحة حالياً</h3>
+                        <p style="color:#5b527a; margin-top:8px;">ترقبوا المزيد من الدروس قريباً</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Flatten lessons from all sections
+            let allLessons = [];
+            course.sections.forEach(section => {
+                if (section.lessons && section.lessons.length) {
+                    section.lessons.forEach(lesson => {
+                        allLessons.push({
+                            ...lesson,
+                            sectionTitle: section.title
+                        });
+                    });
+                }
+            });
+
+            if (allLessons.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column:1/-1; text-align:center; padding:40px 20px; background:#fff; border-radius:var(--radius); box-shadow:var(--shadow);">
+                        <i class="fas fa-video" style="font-size:2.5rem; color:var(--grape);"></i>
+                        <h3 style="margin-top:12px; color:var(--grape-dark);">لا توجد دروس في هذا الكورس</h3>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = allLessons.map(lesson => `
+                <div class="lesson-card" data-lesson-id="${lesson.id}">
+                    <div class="thumbnail">
+                        <i class="fas fa-video"></i>
+                        <div class="play-overlay"><i class="fas fa-play-circle"></i></div>
+                    </div>
+                    <div class="card-content">
+                        <h3>${lesson.title}</h3>
+                        <p>${lesson.description || 'لا يوجد وصف لهذا الدرس'}</p>
+                        <div class="button-group">
+                            <button class="watch-btn" data-id="${lesson.id}" data-title="${lesson.title.replace(/"/g, '&quot;')}" data-video="${lesson.videoUrl || ''}">
+                                <i class="fas fa-eye"></i> مشاهدة
+                            </button>
+                            <button class="details-btn" data-title="${lesson.title.replace(/"/g, '&quot;')}" data-desc="${(lesson.description || '').replace(/"/g, '&quot;')}">
+                                <i class="fas fa-info-circle"></i> تفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // ===== ATTACH EVENTS =====
+            document.querySelectorAll('.watch-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const lessonId = this.dataset.id;
+                    const lessonTitle = this.dataset.title;
+                    const videoUrl = this.dataset.video;
+                    playLesson(lessonId, lessonTitle, videoUrl);
+                });
+            });
+
+            document.querySelectorAll('.details-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const title = this.dataset.title;
+                    const desc = this.dataset.desc;
+                    openLessonDetails(title, desc);
+                });
+            });
+        }
+
+        // ===== PLAY LESSON =====
+        function playLesson(lessonId, lessonTitle, videoUrl) {
+            // TODO: Fetch actual video stream from API
+            // For now, use sample video or show a message
+            const modal = document.getElementById('videoModal');
+            const videoPlayer = document.getElementById('videoPlayer');
+            const modalTitle = document.getElementById('modalLessonTitle');
+
+            modalTitle.innerText = lessonTitle;
+
+            if (videoUrl) {
+                videoPlayer.src = videoUrl;
+                videoPlayer.style.display = 'block';
+                videoPlayer.load();
+                videoPlayer.play().catch(() => {});
+            } else {
+                // If no video URL, show a placeholder message
+                videoPlayer.style.display = 'none';
+                // Show a message instead
+                const wrapper = document.querySelector('.video-wrapper');
+                const msg = document.createElement('div');
+                msg.id = 'videoPlaceholder';
+                msg.style.cssText = 'color:var(--grape-dark); text-align:center; padding:40px 20px; font-size:1.1rem;';
+                msg.innerHTML = `
+                    <i class="fas fa-lock" style="font-size:3rem; color:var(--coral); display:block; margin-bottom:16px;"></i>
+                    <p>هذا الدرس محمي.<br>سيتم تشغيل الفيديو بعد ربط الـ API.</p>
+                    <p style="font-size:0.8rem; margin-top:8px; color:#5b527a;">(درس رقم ${lessonId})</p>
+                `;
+                const existing = document.getElementById('videoPlaceholder');
+                if (existing) existing.remove();
+                wrapper.appendChild(msg);
+            }
+
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // ===== OPEN LESSON DETAILS =====
+        function openLessonDetails(title, description) {
+            const modal = document.getElementById('detailsModal');
+            document.getElementById('detailsModalTitle').innerText = title;
+            document.getElementById('detailsContent').innerHTML = `
+                <p><i class="fas fa-align-right" style="color:var(--coral); margin-left:8px;"></i> ${description || 'لا يوجد وصف إضافي لهذا الدرس.'}</p>
+                <hr>
+                <div class="info-row">
+                    <span><i class="fas fa-graduation-cap"></i> يتطلب اشتراك</span>
+                    <span><i class="fas fa-clock"></i> مدة الدرس: غير محددة</span>
+                </div>
+                <p style="font-size:0.85rem; color:#5b527a; margin-top:12px;">
+                    <i class="fas fa-info-circle" style="color:var(--coral);"></i> يمكنك مشاهدة هذا الدرس بعد الاشتراك في الكورس.
+                </p>
+            `;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // ===== MODAL CONTROLS =====
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('videoPlayer');
+            video.pause();
+            video.src = '';
+            video.style.display = 'none';
+            const placeholder = document.getElementById('videoPlaceholder');
+            if (placeholder) placeholder.remove();
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        function closeDetailsModal() {
+            document.getElementById('detailsModal').style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('closeModalBtn').addEventListener('click', closeVideoModal);
+        document.getElementById('closeDetailsBtn').addEventListener('click', closeDetailsModal);
+
+        window.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('videoModal')) closeVideoModal();
+            if (e.target === document.getElementById('detailsModal')) closeDetailsModal();
+        });
+
+        // ===== LOGOUT =====
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            // TODO: Clear authentication data
+            alert('🔒 تم تسجيل الخروج (سيتم تنفيذه بعد ربط الـ API)');
+            // window.location.href = 'login.html';
+        });
+
+        // ===== INIT =====
+        // Set course title and description (generic for any subject)
+        document.getElementById('courseTitle').innerText = sampleCourse.title;
+        document.getElementById('courseDesc').innerText = sampleCourse.description;
+
+        // Render lessons
+        renderLessons(sampleCourse);
+    </script>
+</body>
+</html>

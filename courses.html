@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>ناجح | منصة تعليمية للمرحلة الإعدادية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== RESET & ROOT ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sky-top: #4fc3f7;
+            --sky-mid: #7bd9f0;
+            --sky-bottom: #ffe29a;
+            --sun: #ffc93c;
+            --grape: #6c4ab6;
+            --grape-dark: #4a3080;
+            --coral: #ff6f61;
+            --mint: #3ddc97;
+            --cream: #fffdf6;
+            --ink: #2e2350;
+            --shadow: 0 12px 30px rgba(46, 35, 80, .18);
+            --radius: 28px;
+            --radius-sm: 16px;
+            --transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .display {
+            font-family: 'Baloo Bhaijaan 2', sans-serif;
+            color: var(--grape-dark);
+            margin: 0;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; margin: 0; padding: 0; }
+        img, svg { display: block; max-width: 100%; }
+        button { font-family: inherit; cursor: pointer; border: none; }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.in { opacity: 1; transform: translateY(0); }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .bg-animation .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.2;
+            animation: orbFloat 18s ease-in-out infinite alternate;
+        }
+        .bg-animation .orb:nth-child(1) {
+            width: 600px;
+            height: 600px;
+            background: #6C63FF;
+            top: -10%;
+            left: -10%;
+            animation-duration: 22s;
+        }
+        .bg-animation .orb:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            background: #00D4FF;
+            bottom: -10%;
+            right: -10%;
+            animation-duration: 26s;
+            animation-delay: -5s;
+        }
+        .bg-animation .orb:nth-child(3) {
+            width: 400px;
+            height: 400px;
+            background: #FFD166;
+            top: 40%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-duration: 30s;
+            animation-delay: -10s;
+            opacity: 0.1;
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(80px, -60px) scale(1.2); }
+        }
+
+        /* ===== FLOATING ICONS ===== */
+        .floating-icons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .float-item {
+            position: absolute;
+            color: rgba(108, 99, 255, 0.06);
+            font-size: 2.5rem;
+            animation: floatHorizontal 18s infinite ease-in-out;
+        }
+        .float-item i { filter: drop-shadow(0 0 8px rgba(108, 99, 255, 0.1)); }
+        .float-item:nth-child(1) { top: 12%; left: 5%; font-size: 3.5rem; animation-duration: 22s; }
+        .float-item:nth-child(2) { top: 25%; right: 8%; font-size: 3rem; animation-duration: 18s; animation-delay: 2s; }
+        .float-item:nth-child(3) { bottom: 20%; left: 10%; font-size: 4rem; animation-duration: 25s; animation-delay: 1s; }
+        .float-item:nth-child(4) { top: 60%; right: 15%; font-size: 2.8rem; animation-duration: 20s; animation-delay: 4s; }
+        .float-item:nth-child(5) { top: 8%; right: 25%; font-size: 3.2rem; animation-duration: 23s; animation-delay: 0.5s; }
+        .float-item:nth-child(6) { bottom: 35%; left: 20%; font-size: 3.8rem; animation-duration: 26s; animation-delay: 3s; }
+        .float-item:nth-child(7) { top: 45%; left: 75%; font-size: 3rem; animation-duration: 19s; animation-delay: 1.5s; }
+        .float-item:nth-child(8) { bottom: 10%; right: 40%; font-size: 3.5rem; animation-duration: 24s; animation-delay: 2.5s; }
+
+        @keyframes floatHorizontal {
+            0% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+            25% { transform: translateX(25px) translateY(-18px) rotate(8deg); }
+            50% { transform: translateX(-15px) translateY(-30px) rotate(-5deg); }
+            75% { transform: translateX(20px) translateY(-10px) rotate(10deg); }
+            100% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes floatIcon {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 5%;
+            background: rgba(255, 253, 246, .75);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(108, 74, 182, .08);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--grape-dark);
+            font-family: 'Baloo Bhaijaan 2', sans-serif;
+        }
+        .logo .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--coral);
+        }
+        nav ul {
+            display: flex;
+            gap: 34px;
+            font-weight: 700;
+            font-size: .98rem;
+            color: var(--ink);
+        }
+        nav a {
+            position: relative;
+            padding: 4px 0;
+            transition: color .25s;
+        }
+        nav a::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 0;
+            height: 3px;
+            border-radius: 3px;
+            background: var(--coral);
+            transition: width .28s ease;
+        }
+        nav a:hover {
+            color: var(--coral);
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 26px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 1rem;
+            transition: transform .18s ease, box-shadow .18s ease;
+            white-space: nowrap;
+            font-family: 'Tajawal', sans-serif;
+        }
+        .btn:active { transform: scale(.94); }
+        .btn-primary {
+            background: var(--coral);
+            color: #fff;
+            box-shadow: 0 8px 0 #d1483c, 0 14px 24px rgba(255, 111, 97, .35);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 11px 0 #d1483c, 0 18px 28px rgba(255, 111, 97, .4);
+        }
+        .btn-primary:active {
+            box-shadow: 0 3px 0 #d1483c;
+            transform: translateY(2px) scale(.98);
+        }
+        .btn-ghost {
+            background: transparent;
+            color: var(--grape-dark);
+            border: 2px solid var(--grape-dark);
+        }
+        .btn-ghost:hover {
+            background: var(--grape-dark);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            padding: 6px;
+        }
+        .burger span {
+            width: 26px;
+            height: 3px;
+            background: var(--grape-dark);
+            border-radius: 3px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-bottom) 100%);
+        }
+        .hero-inner {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 60px 5%;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, .55);
+            color: var(--grape-dark);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: .9rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 18px;
+        }
+        .eyebrow .spark {
+            animation: spin 3.5s linear infinite;
+            display: inline-block;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+            line-height: 1.18;
+            font-weight: 800;
+            text-shadow: 3px 3px 0 rgba(255, 255, 255, .4);
+        }
+        .hero h1 .accent {
+            color: var(--coral);
+            position: relative;
+            display: inline-block;
+        }
+        .hero h1 .accent svg {
+            position: absolute;
+            bottom: -14px;
+            right: 0;
+            width: 100%;
+            height: 16px;
+        }
+        .hero p.lead {
+            margin-top: 20px;
+            font-size: 1.18rem;
+            line-height: 1.9;
+            color: var(--ink);
+            max-width: 520px;
+            font-weight: 500;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            margin-top: 34px;
+            flex-wrap: wrap;
+        }
+        .hero-note {
+            margin-top: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: var(--grape-dark);
+            font-size: .95rem;
+        }
+        .avatars {
+            display: flex;
+        }
+        .avatars span {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 3px solid var(--cream);
+            margin-right: -12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .9rem;
+            background: var(--mint);
+        }
+        .avatars span:nth-child(2) { background: var(--sun); }
+        .avatars span:nth-child(3) { background: var(--coral); color: #fff; }
+
+        /* ===== SCENE ===== */
+        .scene {
+            position: relative;
+            height: 460px;
+        }
+        .cloud {
+            position: absolute;
+            opacity: .9;
+        }
+        .cloud svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 8px 14px rgba(46, 35, 80, .12));
+        }
+        .cloud.c1 { width: 140px; top: 6%; right: 2%; animation: drift 22s linear infinite; }
+        .cloud.c2 { width: 100px; top: 28%; right: 60%; animation: drift 30s linear infinite reverse; }
+        .cloud.c3 { width: 90px; top: 2%; right: 45%; animation: drift 26s linear infinite; }
+        @keyframes drift {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(-22px); }
+            100% { transform: translateX(0); }
+        }
+
+        .sun {
+            position: absolute;
+            top: -10px;
+            left: 2%;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #fff6d6, var(--sun) 60%, #ffb100 100%);
+            box-shadow: 0 0 60px 18px rgba(255, 201, 60, .5);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .star {
+            position: absolute;
+            font-size: 1.3rem;
+            animation: twinkle 2.6s ease-in-out infinite;
+            color: var(--grape);
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: .25; transform: scale(.8); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .mascot-wrap {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            animation: float 4.5s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-18px); }
+        }
+        .mascot-shadow {
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(46, 35, 80, .18);
+            filter: blur(3px);
+            animation: shadowPulse 4.5s ease-in-out infinite;
+        }
+        @keyframes shadowPulse {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: .5; }
+            50% { transform: translateX(-50%) scale(.82); opacity: .3; }
+        }
+
+        .badge-floating {
+            position: absolute;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            padding: 10px 16px;
+            font-weight: 800;
+            font-size: .85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--grape-dark);
+            animation: float 5s ease-in-out infinite;
+        }
+        .badge-floating.b1 { top: 8%; left: -4%; animation-delay: .4s; }
+        .badge-floating.b2 { bottom: 14%; right: -6%; animation-delay: 1s; }
+        .badge-floating .ic {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+        .badge-floating.b1 .ic { background: #fff3d6; }
+        .badge-floating.b2 .ic { background: #e4f9ec; }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: var(--grape-dark);
+            font-weight: 700;
+            font-size: .8rem;
+        }
+        .scroll-cue .arrow {
+            width: 22px;
+            height: 22px;
+            border-right: 3px solid var(--grape-dark);
+            border-bottom: 3px solid var(--grape-dark);
+            transform: rotate(45deg);
+            animation: bob 1.6s ease-in-out infinite;
+        }
+        @keyframes bob {
+            0%, 100% { transform: rotate(45deg) translate(0, 0); }
+            50% { transform: rotate(45deg) translate(6px, 6px); }
+        }
+
+        /* ===== SECTIONS SHARED ===== */
+        section {
+            padding: 100px 5%;
+            position: relative;
+            z-index: 1;
+        }
+        .section-head {
+            max-width: 640px;
+            margin: 0 auto 56px;
+            text-align: center;
+        }
+        .section-head .tag {
+            display: inline-block;
+            color: var(--coral);
+            font-weight: 800;
+            letter-spacing: .5px;
+            margin-bottom: 10px;
+            font-size: .95rem;
+        }
+        .section-head h2 {
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+        }
+        .section-head p {
+            margin-top: 14px;
+            font-size: 1.08rem;
+            color: #5b527a;
+            line-height: 1.8;
+        }
+
+        /* ===== FILTER BAR ===== */
+        .filter-bar {
+            background: #fff;
+            padding: 18px 30px;
+            border-radius: var(--radius);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+        }
+        .search-box {
+            background: rgba(46, 35, 80, 0.04);
+            border-radius: 60px;
+            padding: 4px 6px 4px 16px;
+            display: flex;
+            align-items: center;
+            border: 2px solid rgba(46, 35, 80, 0.08);
+            flex: 1;
+            min-width: 200px;
+        }
+        .search-box input {
+            border: none;
+            padding: 10px 12px;
+            flex: 1;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            background: transparent;
+            color: var(--ink);
+        }
+        .search-box input::placeholder { color: #a098b8; }
+        .search-box button {
+            background: var(--coral);
+            border: none;
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: #fff;
+            font-size: 1rem;
+        }
+        .search-box button:hover { transform: scale(1.05); }
+        .filter-select {
+            padding: 10px 20px;
+            border-radius: 40px;
+            border: 2px solid rgba(46, 35, 80, 0.08);
+            background: rgba(46, 35, 80, 0.04);
+            color: var(--ink);
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            outline: none;
+            min-width: 140px;
+        }
+        .filter-select option { background: #fff; color: var(--ink); }
+
+        /* ===== COURSES GRID ===== */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .skill-card {
+            background: #fff;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 3px solid transparent;
+        }
+        .skill-card:hover {
+            transform: translateY(-10px) rotate(-1deg);
+            box-shadow: 0 22px 40px rgba(46, 35, 80, .22);
+        }
+        .skill-img {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            background: var(--gradient-main);
+            position: relative;
+        }
+        .skill-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .skill-card:hover .skill-img img { transform: scale(1.06); }
+        .skill-img .overlay-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: var(--coral);
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+        .skill-info {
+            padding: 22px 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .skill-info .grade-badge {
+            display: inline-block;
+            background: rgba(255, 209, 102, 0.2);
+            color: var(--grape-dark);
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            align-self: flex-start;
+        }
+        .skill-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--grape-dark);
+        }
+        .skill-info p {
+            font-size: 0.9rem;
+            color: #5b527a;
+            margin: 8px 0;
+            line-height: 1.6;
+            flex: 1;
+        }
+        .skill-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--coral);
+            margin: 12px 0 16px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-group button {
+            flex: 1;
+            min-width: 70px;
+            border: none;
+            padding: 10px 8px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-family: 'Tajawal', sans-serif;
+        }
+        .btn-view {
+            background: rgba(46, 35, 80, 0.06);
+            color: var(--ink);
+        }
+        .btn-view:hover {
+            background: rgba(46, 35, 80, 0.12);
+            transform: translateY(-2px);
+        }
+        .btn-subscribe {
+            background: var(--coral);
+            color: #fff;
+        }
+        .btn-subscribe:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 111, 97, 0.3);
+        }
+        .btn-quiz {
+            background: var(--grape);
+            color: #fff;
+        }
+        .btn-quiz:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(108, 74, 182, 0.3);
+        }
+
+        /* ===== STATS ===== */
+        .stats {
+            background: var(--grape-dark);
+            border-radius: 34px;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 60px 5%;
+            position: relative;
+            overflow: hidden;
+        }
+        .stats::before, .stats::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .05);
+        }
+        .stats::before { top: -100px; right: -80px; }
+        .stats::after { bottom: -120px; left: -60px; }
+        .stats-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+        .stat-item .number {
+            display: block;
+            font-family: 'Baloo Bhaijaan 2', sans-serif;
+            font-size: clamp(2.2rem, 4vw, 3rem);
+            color: #fff;
+            font-weight: 800;
+        }
+        .stat-item .label {
+            color: #cabdf0;
+            font-weight: 700;
+            font-size: .95rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--grape-dark);
+            color: #e6defe;
+            padding: 70px 5% 26px;
+            position: relative;
+            background-image: radial-gradient(circle at 15% 20%, rgba(255, 255, 255, .04), transparent 40%);
+        }
+        .footer-grid {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, .12);
+        }
+        .footer-col h4 {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            font-family: 'Baloo Bhaijaan 2', sans-serif;
+        }
+        .footer-col p, .footer-col a {
+            color: #cabdf0;
+            font-size: .95rem;
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: #fff; }
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .footer-social a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .25s, transform .25s;
+            color: #cabdf0;
+            font-size: 1.1rem;
+        }
+        .footer-social a:hover {
+            background: var(--coral);
+            transform: translateY(-3px);
+            color: #fff;
+        }
+        .newsletter-box {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .newsletter-box input {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            min-width: 150px;
+        }
+        .newsletter-box input::placeholder { color: #a698d1; }
+        .newsletter-box button {
+            padding: 12px 24px;
+            border-radius: 40px;
+            border: none;
+            background: var(--coral);
+            color: #fff;
+            font-weight: 800;
+            font-family: 'Tajawal', sans-serif;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .newsletter-box button:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(255, 111, 97, 0.3); }
+        .footer-bottom {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: .85rem;
+            color: #a698d1;
+        }
+
+        /* ===== FLOATING BUTTONS ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 56px;
+            height: 56px;
+            background: var(--coral);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1001;
+            animation: floatIcon 2.5s infinite;
+            transition: var(--transition);
+            box-shadow: 0 8px 30px rgba(255, 111, 97, 0.4);
+            border: none;
+        }
+        .whatsapp-float i {
+            font-size: 1.8rem;
+            color: #fff;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+        .scroll-top {
+            position: fixed;
+            bottom: 96px;
+            right: 28px;
+            background: var(--grape);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1001;
+            color: #fff;
+            transform: translateY(20px);
+            border: none;
+        }
+        .scroll-top.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .scroll-top:hover {
+            transform: translateY(-4px) scale(1.05);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 980px) {
+            nav { display: none; }
+            .burger { display: flex; }
+            .hero-inner { grid-template-columns: 1fr; text-align: center; }
+            .hero p.lead { margin-inline: auto; }
+            .hero-cta { justify-content: center; }
+            .hero-note { justify-content: center; }
+            .scene { margin-top: 20px; height: 340px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 560px) {
+            .courses-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            section { padding: 70px 6%; }
+            .filter-bar { flex-direction: column; padding: 16px 20px; }
+            .search-box { min-width: 100%; }
+            .filter-select { width: 100%; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== ANIMATED BG ===== -->
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- ===== FLOATING ICONS ===== -->
+    <div class="floating-icons">
+        <div class="float-item"><i class="fas fa-calculator"></i></div>
+        <div class="float-item"><i class="fas fa-chalkboard-user"></i></div>
+        <div class="float-item"><i class="fas fa-shapes"></i></div>
+        <div class="float-item"><i class="fas fa-star"></i></div>
+        <div class="float-item"><i class="fas fa-rocket"></i></div>
+        <div class="float-item"><i class="fas fa-book-open"></i></div>
+        <div class="float-item"><i class="fas fa-microchip"></i></div>
+        <div class="float-item"><i class="fas fa-crown"></i></div>
+        <div class="float-item"><i class="fas fa-divide"></i></div>
+        <div class="float-item"><i class="fas fa-magic"></i></div>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="logo"><span class="dot"></span> ناجح</div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">الرئيسية</a></li>
+                <li><a href="#courses">المواد</a></li>
+                <li><a href="./dist/Dashboard.html">لوحة التحكم</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="./login.html" class="btn btn-ghost" style="padding:10px 22px;">تسجيل الدخول</a>
+            <a href="./register.html" class="btn btn-primary">ابدأ مجانًا</a>
+            <button class="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="sun"></div>
+        <div class="cloud c1"><svg viewBox="0 0 120 70" fill="#fff"><ellipse cx="30" cy="45" rx="26" ry="20"/><ellipse cx="65" cy="35" rx="34" ry="26"/><ellipse cx="95" cy="48" rx="22" ry="17"/></svg></div>
+        <div class="cloud c2"><svg viewBox="0 0 120 70" fill="#fff"><ellipse cx="30" cy="45" rx="26" ry="20"/><ellipse cx="65" cy="35" rx="34" ry="26"/><ellipse cx="95" cy="48" rx="22" ry="17"/></svg></div>
+        <div class="cloud c3"><svg viewBox="0 0 120 70" fill="#fff"><ellipse cx="30" cy="45" rx="26" ry="20"/><ellipse cx="65" cy="35" rx="34" ry="26"/><ellipse cx="95" cy="48" rx="22" ry="17"/></svg></div>
+        <div class="star" style="top:12%;right:38%;">✦</div>
+        <div class="star" style="top:20%;right:20%;animation-delay:.6s;">✦</div>
+        <div class="star" style="top:8%;right:8%;animation-delay:1.2s;">✦</div>
+
+        <div class="hero-inner">
+            <div class="reveal in">
+                <span class="eyebrow"><span class="spark">✨</span> رحلة تعلّم بمذاق مختلف</span>
+                <h1>
+                    <span class="accent">ناجح<svg viewBox="0 0 120 16" preserveAspectRatio="none"><path d="M2 12 Q30 2 60 10 T118 8" stroke="#ffc93c" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span>
+                    <span style="display:block;font-size:2rem;color:var(--grape);">🏫 المرحلة الإعدادية</span>
+                </h1>
+                <p class="lead">منصة تعليمية متكاملة لطلاب الصف الأول والثاني والثالث الإعدادي. نوفر لك جميع المواد الدراسية بأسلوب تفاعلي وممتع.</p>
+                <div class="hero-cta">
+                    <a href="#courses" class="btn btn-primary">استكشف الكورسات 🚀</a>
+                </div>
+                <div class="hero-note">
+                    <div class="avatars"><span>🦊</span><span>🐼</span><span>🐸</span></div>
+                    <span>انضم أكتر من 40,000 طالب مبسوطين بيتعلموا كل يوم</span>
+                </div>
+            </div>
+
+            <div class="scene">
+                <div class="badge-floating b1"><span class="ic">🏆</span> +120 وسام إنجاز</div>
+                <div class="badge-floating b2"><span class="ic">🎯</span> تعلم حسب مستواك</div>
+                <div class="mascot-shadow"></div>
+                <div class="mascot-wrap">
+                    <svg viewBox="0 0 220 220" id="mascot">
+                        <ellipse cx="110" cy="205" rx="55" ry="10" fill="rgba(46,35,80,.08)"/>
+                        <path d="M55 60 L75 15 L95 65 Z" fill="#ff8a4c"/>
+                        <path d="M145 65 L165 15 L185 60 Z" fill="#ff8a4c"/>
+                        <path d="M65 55 L78 30 L88 60 Z" fill="#ffd7bb"/>
+                        <path d="M152 60 L162 30 L175 55 Z" fill="#ffd7bb"/>
+                        <circle cx="110" cy="110" r="72" fill="#ff9a5a"/>
+                        <ellipse cx="110" cy="140" rx="46" ry="38" fill="#fff3e6"/>
+                        <circle cx="60" cy="118" r="13" fill="#ffc2a1" opacity=".8"/>
+                        <circle cx="160" cy="118" r="13" fill="#ffc2a1" opacity=".8"/>
+                        <g id="eyes">
+                            <ellipse cx="85" cy="105" rx="9" ry="11" fill="#2e2350"/>
+                            <ellipse cx="135" cy="105" rx="9" ry="11" fill="#2e2350"/>
+                            <circle cx="88" cy="100" r="3" fill="#fff"/>
+                            <circle cx="138" cy="100" r="3" fill="#fff"/>
+                        </g>
+                        <path d="M102 128 Q110 136 118 128" stroke="#2e2350" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <path d="M105 118 L110 128 L115 118 Z" fill="#2e2350"/>
+                        <g transform="translate(110,64) rotate(-14)">
+                            <rect x="-32" y="-8" width="64" height="14" rx="3" fill="#6c4ab6"/>
+                            <rect x="-8" y="-16" width="16" height="16" fill="#6c4ab6"/>
+                            <line x1="0" y1="-16" x2="26" y2="-26" stroke="#ffc93c" stroke-width="3"/>
+                            <circle cx="26" cy="-26" r="5" fill="#ffc93c"/>
+                        </g>
+                        <g id="waveArm" style="transform-origin:172px 130px;">
+                            <ellipse cx="178" cy="140" rx="15" ry="20" fill="#ff9a5a"/>
+                            <circle cx="178" cy="118" r="12" fill="#ffd7bb"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-cue"><span>اكتشف أكتر</span><span class="arrow"></span></div>
+    </section>
+
+    <!-- ===== COURSES SECTION ===== -->
+    <section class="section" id="courses">
+        <div class="section-head reveal">
+            <span class="tag">📚 كورسات المرحلة الإعدادية</span>
+            <h2>اختر <span style="color:var(--coral);">مادتك</span> المفضلة</h2>
+            <p>مجموعة متنوعة من الكورسات لجميع مواد الصفوف الإعدادية</p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="ابحث عن كورس...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            <select id="categoryFilter" class="filter-select">
+                <option value="all">جميع المواد</option>
+                <option value="رياضيات">رياضيات</option>
+                <option value="لغة عربية">لغة عربية</option>
+                <option value="لغة إنجليزية">لغة إنجليزية</option>
+                <option value="علوم">علوم</option>
+                <option value="دراسات اجتماعية">دراسات اجتماعية</option>
+                <option value="تربية دينية">تربية دينية</option>
+            </select>
+        </div>
+
+        <!-- Courses Grid -->
+        <div class="courses-grid" id="skillsGrid">
+            <!-- سيتم عرض الكورسات هنا بواسطة JavaScript -->
+        </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section>
+        <div class="stats reveal">
+            <div class="stats-grid">
+                <div class="stat-item"><span class="number" data-count="12500">0</span><span class="label">طلاب</span></div>
+                <div class="stat-item"><span class="number" data-count="640">0</span><span class="label">مدرسين</span></div>
+                <div class="stat-item"><span class="number" data-count="280">0</span><span class="label">كورسات</span></div>
+                <div class="stat-item"><span class="number" data-count="4800">0</span><span class="label">فيديو تعليمي</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4><i class="fas fa-graduation-cap"></i> منصة ناجح</h4>
+                <p>منصة تعليمية ذكية متكاملة للمرحلة الإعدادية، تهدف إلى تمكين الطلاب من تحقيق التفوق الدراسي من خلال محتوى تفاعلي ومتميز.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p style="margin-top:12px;"><i class="fas fa-envelope"></i> <strong>للتواصل: </strong><a href="mailto:info@najeh.com" style="display:inline;color:var(--coral);">info@najeh.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <a href="index.html">الرئيسية</a>
+                <a href="#courses">الكورسات</a>
+                <a href="./login.html">تسجيل الدخول</a>
+                <a href="./register.html">إنشاء حساب</a>
+            </div>
+            <div class="footer-col">
+                <h4><i class="fas fa-envelope-open"></i> النشرة البريدية</h4>
+                <p style="font-size:0.9rem;margin-bottom:8px;">اشترك لتصلك أحدث الكورسات والعروض</p>
+                <div class="newsletter-box">
+                    <input type="email" id="newsletterEmail" placeholder="بريدك الإلكتروني">
+                    <button id="newsletterBtn"><i class="fas fa-paper-plane"></i> إرسال</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 منصة ناجح التعليمية - جميع الحقوق محفوظة</span>
+            <span>صُنع بحب من أجل أطفالنا 💜</span>
+        </div>
+    </footer>
+
+    <!-- ===== FLOATING BUTTONS ===== -->
+    <button class="whatsapp-float" id="whatsappBtn"><i class="fab fa-whatsapp"></i></button>
+    <button class="scroll-top" id="scrollTop"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+        // ================================================================
+        //  🚀 PURE FRONTEND - READY FOR BACKEND INTEGRATION
+        // ================================================================
+
+        // ===== SAMPLE DATA - المرحلة الإعدادية =====
+        const sampleCourses = [
+            // ===== الصف الأول الإعدادي =====
+            {
+                id: 1,
+                title: "الجبر - الصف الأول الإعدادي",
+                description: "تعلم أساسيات الجبر: المعادلات، المتباينات، والأعداد النسبية بطريقة مبسطة.",
+                category: "رياضيات",
+                grade: "الصف الأول الإعدادي",
+                price: "مجاني",
+                imageUrl: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=500&h=200&fit=crop"
+            },
+            {
+                id: 2,
+                title: "النحو والصرف - الصف الأول الإعدادي",
+                description: "قواعد النحو والصرف الأساسية: المبتدأ والخبر، الفاعل، والنواسخ.",
+                category: "لغة عربية",
+                grade: "الصف الأول الإعدادي",
+                price: "مجاني",
+                imageUrl: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=500&h=200&fit=crop"
+            },
+            {
+                id: 3,
+                title: "اللغة الإنجليزية - الصف الأول الإعدادي",
+                description: "تعلم القواعد الأساسية والمفردات المهمة مع تدريبات تفاعلية.",
+                category: "لغة إنجليزية",
+                grade: "الصف الأول الإعدادي",
+                price: "180 ج.م",
+                imageUrl: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=500&h=200&fit=crop"
+            },
+            {
+                id: 4,
+                title: "العلوم - الصف الأول الإعدادي",
+                description: "استكشف عالم العلوم: المادة، الطاقة، والكائنات الحية.",
+                category: "علوم",
+                grade: "الصف الأول الإعدادي",
+                price: "مجاني",
+                imageUrl: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=500&h=200&fit=crop"
+            },
+            // ===== الصف الثاني الإعدادي =====
+            {
+                id: 5,
+                title: "الهندسة - الصف الثاني الإعدادي",
+                description: "تعلم النظريات الهندسية: المثلثات، الدائرة، والأشكال الرباعية.",
+                category: "رياضيات",
+                grade: "الصف الثاني الإعدادي",
+                price: "200 ج.م",
+                imageUrl: "https://images.unsplash.com/photo-1509228468518-180dd4864904?w=500&h=200&fit=crop"
+            },
+            {
+                id: 6,
+                title: "البلاغة والنصوص - الصف الثاني الإعدادي",
+                description: "فهم البلاغة العربية وتحليل النصوص الأدبية والشعرية.",
+                category: "لغة عربية",
+                grade: "الصف الثاني الإعدادي",
+                price: "150 ج.م",
+                imageUrl: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=500&h=200&fit=crop"
+            },
+            {
+                id: 7,
+                title: "القواعد المتقدمة - الصف الثاني الإعدادي",
+                description: "قواعد اللغة الإنجليزية المتقدمة: الأزمنة، المبني للمجهول، والجمل الشرطية.",
+                category: "لغة إنجليزية",
+                grade: "الصف الثاني الإعدادي",
+                price: "220 ج.م",
+                imageUrl: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=500&h=200&fit=crop"
+            },
+            {
+                id: 8,
+                title: "الكيمياء والفيزياء - الصف الثاني الإعدادي",
+                description: "تعلم أساسيات الكيمياء والفيزياء: الذرات، الحركة، والقوى.",
+                category: "علوم",
+                grade: "الصف الثاني الإعدادي",
+                price: "250 ج.م",
+                imageUrl: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=500&h=200&fit=crop"
+            },
+            // ===== الصف الثالث الإعدادي =====
+            {
+                id: 9,
+                title: "الجبر والهندسة - الصف الثالث الإعدادي",
+                description: "مراجعة شاملة للجبر والهندسة استعداداً للامتحانات النهائية.",
+                category: "رياضيات",
+                grade: "الصف الثالث الإعدادي",
+                price: "300 ج.م",
+                imageUrl: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=500&h=200&fit=crop"
+            },
+            {
+                id: 10,
+                title: "النصوص الأدبية - الصف الثالث الإعدادي",
+                description: "تحليل النصوص الأدبية والشعرية مع قواعد البلاغة المتقدمة.",
+                category: "لغة عربية",
+                grade: "الصف الثالث الإعدادي",
+                price: "250 ج.م",
+                imageUrl: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=500&h=200&fit=crop"
+            },
+            {
+                id: 11,
+                title: "اللغة الإنجليزية - الصف الثالث الإعدادي",
+                description: "مراجعة شاملة للقواعد والمفردات لاجتياز الامتحانات بنجاح.",
+                category: "لغة إنجليزية",
+                grade: "الصف الثالث الإعدادي",
+                price: "280 ج.م",
+                imageUrl: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=500&h=200&fit=crop"
+            },
+            {
+                id: 12,
+                title: "الأحياء والجيولوجيا - الصف الثالث الإعدادي",
+                description: "فهم علوم الأحياء والجيولوجيا: الخلية، النظام البيئي، والتضاريس.",
+                category: "علوم",
+                grade: "الصف الثالث الإعدادي",
+                price: "300 ج.م",
+                imageUrl: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=500&h=200&fit=crop"
+            },
+            // ===== مواد إضافية =====
+            {
+                id: 13,
+                title: "التاريخ - الصف الأول الإعدادي",
+                description: "تعلم تاريخ مصر القديم والعصر الإسلامي بطريقة شيقة.",
+                category: "دراسات اجتماعية",
+                grade: "الصف الأول الإعدادي",
+                price: "مجاني",
+                imageUrl: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=500&h=200&fit=crop"
+            },
+            {
+                id: 14,
+                title: "الجغرافيا - الصف الثاني الإعدادي",
+                description: "فهم سطح الأرض، المناخ، والتضاريس الطبيعية.",
+                category: "دراسات اجتماعية",
+                grade: "الصف الثاني الإعدادي",
+                price: "180 ج.م",
+                imageUrl: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=500&h=200&fit=crop"
+            },
+            {
+                id: 15,
+                title: "التربية الدينية - الصف الثالث الإعدادي",
+                description: "تعاليم الدين الإسلامي والسيرة النبوية والأخلاق الإسلامية.",
+                category: "تربية دينية",
+                grade: "الصف الثالث الإعدادي",
+                price: "مجاني",
+                imageUrl: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=500&h=200&fit=crop"
+            }
+        ];
+
+        // ===== RENDER COURSES =====
+        function renderCourses(courses) {
+            const grid = document.getElementById('skillsGrid');
+            if (!courses || courses.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column:1/-1; text-align:center; padding:60px 20px; background:#fff; border-radius:var(--radius); box-shadow:var(--shadow);">
+                        <i class="fas fa-book-open" style="font-size:3rem; color:var(--coral); margin-bottom:16px; display:block;"></i>
+                        <h3 style="font-size:1.4rem; color:var(--grape-dark);">لا توجد كورسات متاحة حالياً</h3>
+                        <p style="color:#5b527a; margin-top:8px;">ترقبوا المزيد من الكورسات قريباً</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = courses.map(course => `
+                <div class="skill-card" data-id="${course.id}" data-title="${course.title}" data-category="${course.category}">
+                    <div class="skill-img">
+                        <img src="${course.imageUrl}" alt="${course.title}" loading="lazy">
+                        <span class="overlay-badge">${course.category || 'تعليمي'}</span>
+                    </div>
+                    <div class="skill-info">
+                        <span class="grade-badge">📖 ${course.grade || 'المرحلة الإعدادية'}</span>
+                        <h3>${course.title}</h3>
+                        <p>${course.description ? course.description.substring(0, 90) + '...' : 'وصف الكورس سيضاف قريباً'}</p>
+                        <div class="skill-price"><i class="fas fa-tag"></i> ${course.price || 'مجاني'}</div>
+                        <div class="btn-group">
+                            <button class="btn-view" onclick="viewCourse(${course.id})"><i class="fas fa-eye"></i> محتوى</button>
+                            <button class="btn-subscribe" onclick="enrollCourse(${course.id})"><i class="fas fa-shopping-cart"></i> اشتراك</button>
+                            <button class="btn-quiz" onclick="goToQuiz(${course.id})"><i class="fas fa-pen"></i> اختبار</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ===== FILTER FUNCTION =====
+        function filterCourses() {
+            const searchText = document.getElementById('searchInput').value.trim().toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const cards = document.querySelectorAll('.skill-card');
+
+            cards.forEach(card => {
+                const title = card.dataset.title?.toLowerCase() || '';
+                const cat = card.dataset.category?.toLowerCase() || '';
+                const matchesSearch = title.includes(searchText);
+                const matchesCategory = (category === 'all') || (cat === category.toLowerCase());
+                card.style.display = (matchesSearch && matchesCategory) ? 'flex' : 'none';
+            });
+        }
+
+        // ================================================================
+        //  🔗 PAGE NAVIGATION - ROUTING
+        // ================================================================
+
+        function viewCourse(courseId) {
+            window.location.href = `watch-courses.html?id=${courseId}`;
+        }
+
+        function goToQuiz(courseId) {
+            window.location.href = `quizzes.html?id=${courseId}`;
+        }
+
+        function enrollCourse(courseId) {
+            alert(`✅ جاري التوجه لصفحة الدفع للكورس رقم ${courseId}\n(سيتم تفعيله بعد ربط الـ API)`);
+        }
+
+        // ===== NEWSLETTER =====
+        function handleNewsletter() {
+            const email = document.getElementById('newsletterEmail').value.trim();
+            if (!email) {
+                alert('الرجاء إدخال بريدك الإلكتروني');
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert('يرجى إدخال بريد إلكتروني صحيح');
+                return;
+            }
+            alert(`📧 تم استلام بريدك: ${email}\n(سيتم إضافتك إلى القائمة البريدية بعد ربط الـ API)`);
+            document.getElementById('newsletterEmail').value = '';
+        }
+
+        // ================================================================
+        //  UI Interactions
+        // ================================================================
+
+        // Scroll Reveal
+        const revealEls = document.querySelectorAll('.reveal');
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('in');
+                    io.unobserve(e.target);
+                }
+            });
+        }, { threshold: .15 });
+        revealEls.forEach(el => io.observe(el));
+
+        // Counters
+        const counters = document.querySelectorAll('[data-count]');
+        const animateCounter = (el) => {
+            const target = +el.getAttribute('data-count');
+            const duration = 1600;
+            const start = performance.now();
+            const step = (now) => {
+                const p = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.floor(eased * target).toLocaleString('en-US');
+                if (p < 1) requestAnimationFrame(step);
+                else el.textContent = target.toLocaleString('en-US');
+            };
+            requestAnimationFrame(step);
+        };
+        const cio = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    animateCounter(e.target);
+                    cio.unobserve(e.target);
+                }
+            });
+        }, { threshold: .5 });
+        counters.forEach(c => cio.observe(c));
+
+        // Mascot blink
+        const eyes = document.getElementById('eyes');
+        if (eyes) {
+            setInterval(() => {
+                eyes.style.transition = 'transform .12s';
+                eyes.style.transform = 'scaleY(.1)';
+                setTimeout(() => { eyes.style.transform = 'scaleY(1)'; }, 130);
+            }, 3200);
+        }
+
+        // Mascot wave arm
+        const arm = document.getElementById('waveArm');
+        let waveT = 0;
+        function waveLoop() {
+            waveT += 0.06;
+            const angle = Math.sin(waveT) * 18;
+            arm.style.transform = `rotate(${angle}deg)`;
+            requestAnimationFrame(waveLoop);
+        }
+        waveLoop();
+
+        // Mobile burger toggle
+        const burger = document.querySelector('.burger');
+        const nav = document.querySelector('nav');
+        if (burger && nav) {
+            burger.addEventListener('click', () => {
+                if (nav.style.display === 'block') {
+                    nav.style.display = 'none';
+                } else {
+                    nav.style.display = 'block';
+                    nav.style.position = 'absolute';
+                    nav.style.top = '64px';
+                    nav.style.right = '0';
+                    nav.style.left = '0';
+                    nav.style.background = '#fffdf6';
+                    nav.style.padding = '20px';
+                    nav.style.boxShadow = '0 10px 20px rgba(46,35,80,.12)';
+                    nav.style.borderRadius = '16px';
+                    nav.querySelector('ul').style.flexDirection = 'column';
+                    nav.querySelector('ul').style.gap = '18px';
+                    nav.querySelector('ul').style.textAlign = 'center';
+                }
+            });
+        }
+
+        // WhatsApp
+        document.getElementById('whatsappBtn').addEventListener('click', () => {
+            window.open('https://wa.me/201557854833?text=مرحباً أرغب في الاستفسار عن منصة ناجح التعليمية', '_blank');
+        });
+
+        // Scroll Top
+        const scrollBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            scrollBtn.classList.toggle('show', window.scrollY > 400);
+        });
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Filter Events
+        document.getElementById('searchBtn').addEventListener('click', filterCourses);
+        document.getElementById('searchInput').addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') filterCourses();
+        });
+        document.getElementById('categoryFilter').addEventListener('change', filterCourses);
+        document.getElementById('newsletterBtn').addEventListener('click', handleNewsletter);
+
+        // ===== INIT =====
+        renderCourses(sampleCourses);
+    </script>
+</body>
+</html>

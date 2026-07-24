@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes" />
+    <title>تسجيل حساب | منصة ناجح التعليمية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== RESET & ROOT ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sky-top: #4fc3f7;
+            --sky-mid: #7bd9f0;
+            --sky-bottom: #ffe29a;
+            --sun: #ffc93c;
+            --grape: #6c4ab6;
+            --grape-dark: #4a3080;
+            --coral: #ff6f61;
+            --mint: #3ddc97;
+            --cream: #fffdf6;
+            --ink: #2e2350;
+            --shadow: 0 12px 30px rgba(46, 35, 80, .18);
+            --radius: 28px;
+            --radius-sm: 16px;
+            --transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(circle at 10% 30%, #0a0f2a, #030617);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .display {
+            font-family: 'Baloo Bhaijaan 2', sans-serif;
+            color: var(--grape-dark);
+            margin: 0;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .bg-animation .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.2;
+            animation: orbFloat 18s ease-in-out infinite alternate;
+        }
+        .bg-animation .orb:nth-child(1) {
+            width: 600px;
+            height: 600px;
+            background: #6C63FF;
+            top: -10%;
+            left: -10%;
+            animation-duration: 22s;
+        }
+        .bg-animation .orb:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            background: #00D4FF;
+            bottom: -10%;
+            right: -10%;
+            animation-duration: 26s;
+            animation-delay: -5s;
+        }
+        .bg-animation .orb:nth-child(3) {
+            width: 400px;
+            height: 400px;
+            background: #FFD166;
+            top: 40%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-duration: 30s;
+            animation-delay: -10s;
+            opacity: 0.1;
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(80px, -60px) scale(1.2); }
+        }
+
+        /* ===== FLOATING ICONS ===== */
+        .floating-icons {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .floating-icons i {
+            position: absolute;
+            color: rgba(108, 99, 255, 0.04);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            animation: floatAround 18s infinite ease-in-out;
+        }
+        @keyframes floatAround {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-40px) rotate(15deg); opacity: 0.6; }
+            100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+        }
+        .floating-icons i:nth-child(1) { top: 15%; left: 5%; animation-duration: 20s; }
+        .floating-icons i:nth-child(2) { top: 30%; right: 8%; animation-duration: 16s; animation-delay: 2s; }
+        .floating-icons i:nth-child(3) { bottom: 25%; left: 10%; animation-duration: 22s; }
+        .floating-icons i:nth-child(4) { bottom: 35%; right: 12%; animation-duration: 18s; animation-delay: 1s; }
+        .floating-icons i:nth-child(5) { top: 60%; left: 45%; animation-duration: 24s; }
+
+        /* ===== MAIN CARD ===== */
+        .glass-card {
+            width: 100%;
+            max-width: 580px;
+            background: rgba(255, 253, 246, 0.88);
+            backdrop-filter: blur(16px);
+            border-radius: 2rem;
+            border: 2px solid rgba(108, 74, 182, 0.15);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(108, 74, 182, 0.1);
+            padding: 2rem 2rem;
+            transition: transform 0.3s ease, box-shadow 0.4s;
+            animation: floatUp 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            z-index: 2;
+            position: relative;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 35px 55px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(108, 74, 182, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* ===== LOGO AREA ===== */
+        .logo-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 0.3rem;
+        }
+        .logo-area i {
+            font-size: 2.2rem;
+            color: var(--coral);
+        }
+        .logo-area h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--grape-dark);
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            text-align: center;
+            color: var(--grape-dark);
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        h2 i {
+            color: var(--coral);
+            font-size: 1.8rem;
+        }
+
+        .sub {
+            text-align: center;
+            color: #5b527a;
+            font-size: 0.85rem;
+            margin-bottom: 1.8rem;
+            border-bottom: 1px dashed rgba(108, 74, 182, 0.2);
+            display: inline-block;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 6px;
+        }
+
+        /* ===== INPUTS ===== */
+        .input-group {
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--coral);
+            font-size: 1.1rem;
+            pointer-events: none;
+            transition: 0.2s;
+            z-index: 1;
+        }
+
+        .input,
+        .select-role {
+            width: 100%;
+            padding: 14px 45px 14px 18px;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid rgba(108, 74, 182, 0.12);
+            border-radius: 1.2rem;
+            outline: none;
+            color: var(--ink);
+            transition: all 0.25s ease;
+            font-weight: 500;
+        }
+
+        .select-role {
+            padding: 14px 18px;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ff6f61' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+            background-repeat: no-repeat;
+            background-position: left 18px center;
+            background-size: 16px;
+        }
+
+        .select-role option {
+            padding: 8px 25px 8px 10px;
+            background: #fff;
+            color: var(--ink);
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .input:focus,
+        .select-role:focus {
+            border-color: var(--coral);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 0 0 3px rgba(255, 111, 97, 0.15);
+            transform: scale(1.01);
+        }
+
+        .input::placeholder {
+            color: #9aaec7;
+            font-weight: 400;
+        }
+
+        /* ===== PASSWORD TOGGLE ===== */
+        .toggle-pass {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #9aaec7;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+            z-index: 2;
+        }
+        .toggle-pass:hover {
+            color: var(--coral);
+        }
+
+        /* ===== DYNAMIC FIELDS ===== */
+        .dynamic-fields-wrapper {
+            margin: 0.5rem 0 0.8rem;
+        }
+
+        .dynamic-card {
+            background: rgba(255, 111, 97, 0.05);
+            border-radius: 1.2rem;
+            padding: 0.8rem 1rem;
+            transition: all 0.3s;
+            animation: slideReveal 0.35s ease-out;
+            border: 1px solid rgba(255, 111, 97, 0.15);
+        }
+
+        @keyframes slideReveal {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dynamic-card label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--coral);
+            margin-right: 4px;
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .dynamic-card .input {
+            padding: 12px 18px 12px 18px;
+        }
+
+        /* ===== BUTTON ===== */
+        .btn-glow {
+            width: 100%;
+            background: var(--coral);
+            border: none;
+            padding: 14px;
+            border-radius: 2rem;
+            font-weight: 800;
+            font-size: 1.1rem;
+            font-family: 'Tajawal', sans-serif;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+            box-shadow: 0 8px 0 #d1483c, 0 14px 24px rgba(255, 111, 97, .35);
+        }
+
+        .btn-glow:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 11px 0 #d1483c, 0 18px 28px rgba(255, 111, 97, .4);
+        }
+
+        .btn-glow:active:not(:disabled) {
+            transform: translateY(2px) scale(.98);
+            box-shadow: 0 3px 0 #d1483c;
+        }
+
+        .btn-glow:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ===== LOADER ===== */
+        .loader-modern {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 18px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 8px 16px;
+            border-radius: 60px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .loader-modern span {
+            width: 8px;
+            height: 8px;
+            background: var(--coral);
+            border-radius: 50%;
+            display: inline-block;
+            animation: wave 1.2s infinite ease-in-out both;
+        }
+
+        .loader-modern span:nth-child(1) { animation-delay: -0.32s; }
+        .loader-modern span:nth-child(2) { animation-delay: -0.16s; }
+        .loader-modern span:nth-child(3) { animation-delay: 0s; }
+
+        @keyframes wave {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* ===== MESSAGE AREA ===== */
+        .msg-area {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 40px;
+            transition: all 0.2s;
+            word-break: break-word;
+        }
+
+        /* ===== LINKS ===== */
+        .link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 0.85rem;
+            color: #5b527a;
+        }
+
+        .link a {
+            color: var(--coral);
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .link a:hover {
+            border-bottom-color: var(--coral);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            .glass-card {
+                padding: 1.5rem 1.2rem;
+                max-width: 95%;
+            }
+            .logo-area h1 {
+                font-size: 1.5rem;
+            }
+            .logo-area i {
+                font-size: 1.8rem;
+            }
+            h2 {
+                font-size: 1.4rem;
+                gap: 8px;
+            }
+            h2 i {
+                font-size: 1.5rem;
+            }
+            .input,
+            .select-role {
+                padding: 12px 40px 12px 14px;
+                font-size: 0.95rem;
+            }
+            .btn-glow {
+                padding: 12px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0.75rem;
+            }
+            .glass-card {
+                padding: 1.2rem 1rem;
+                border-radius: 1.5rem;
+            }
+            .logo-area h1 {
+                font-size: 1.3rem;
+            }
+            .logo-area i {
+                font-size: 1.5rem;
+            }
+            h2 {
+                font-size: 1.2rem;
+            }
+            h2 i {
+                font-size: 1.3rem;
+            }
+            .input-group i {
+                right: 12px;
+                font-size: 0.95rem;
+            }
+            .input,
+            .select-role {
+                padding: 10px 38px 10px 12px;
+                font-size: 0.9rem;
+                border-radius: 1rem;
+            }
+            .select-role {
+                background-position: left 12px center;
+                background-size: 14px;
+            }
+            .toggle-pass {
+                left: 12px;
+                font-size: 0.9rem;
+            }
+            .btn-glow {
+                padding: 10px;
+                font-size: 0.95rem;
+                gap: 6px;
+            }
+            .dynamic-card {
+                padding: 0.6rem 0.8rem;
+            }
+            .dynamic-card .input {
+                padding: 10px 14px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== ANIMATED BACKGROUND ===== -->
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- ===== FLOATING ICONS ===== -->
+    <div class="floating-icons">
+        <i class="fas fa-calculator"></i>
+        <i class="fas fa-chalkboard-user"></i>
+        <i class="fas fa-shapes"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-rocket"></i>
+    </div>
+
+    <!-- ===== MAIN CARD ===== -->
+    <div class="glass-card">
+        <!-- Logo -->
+        <div class="logo-area">
+            <i class="fas fa-graduation-cap"></i>
+            <h1>ناجح</h1>
+        </div>
+
+        <h2>
+            <i class="fas fa-user-plus"></i> حساب جديد
+        </h2>
+        <div style="text-align: center;">
+            <span class="sub">انضم إلى مجتمع التعلم الذكي</span>
+        </div>
+
+        <!-- Role Selection -->
+        <div class="input-group">
+            <i class="fas fa-user-tag"></i>
+            <select id="roleSelect" class="select-role">
+                <option value="student">🧑‍🎓 طالب</option>
+                <option value="parent">👨‍👦 ولي أمر</option>
+                <option value="instructor">👨‍🏫 معلم</option>
+                <option value="admin">👨‍💼 أدمن</option>
+            </select>
+        </div>
+
+        <!-- Full Name -->
+        <div class="input-group">
+            <i class="fas fa-user"></i>
+            <input type="text" id="fullName" class="input" placeholder="الاسم الكامل" autocomplete="off">
+        </div>
+
+        <!-- Email/Phone -->
+        <div class="input-group">
+            <i class="fas fa-envelope"></i>
+            <input type="text" id="contactField" class="input" placeholder="البريد الإلكتروني أو رقم الهاتف" autocomplete="off">
+        </div>
+
+        <!-- Password -->
+        <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="password" class="input" placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="off">
+            <button class="toggle-pass" id="togglePassword" type="button">
+                <i class="fas fa-eye"></i>
+            </button>
+        </div>
+
+        <!-- Dynamic Fields (حسب الدور) -->
+        <div id="extraFieldsContainer" class="dynamic-fields-wrapper"></div>
+
+        <!-- Register Button -->
+        <button class="btn-glow" id="registerBtn">
+            <i class="fas fa-arrow-left"></i> إنشاء الحساب <i class="fas fa-sparkles"></i>
+        </button>
+
+        <!-- Loader -->
+        <div class="loader-modern" id="loaderModern">
+            <span></span><span></span><span></span>
+            <span style="color:var(--coral); margin-right:6px; font-weight:700;">جاري التسجيل...</span>
+        </div>
+
+        <div class="msg-area" id="msg"></div>
+
+        <div class="link">
+            <i class="fas fa-sign-in-alt"></i> لديك حساب بالفعل؟ <a href="login.html">تسجيل الدخول</a>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- 🔥 CODE READY FOR BACKEND (PYTHON/DJANGO/FASTAPI)               -->
+    <!-- ================================================================ -->
+    <script>
+        (function() {
+            // ========== ELEMENTS ==========
+            const roleSelect = document.getElementById('roleSelect');
+            const extraContainer = document.getElementById('extraFieldsContainer');
+            const contactInput = document.getElementById('contactField');
+            const fullNameInput = document.getElementById('fullName');
+            const passwordInput = document.getElementById('password');
+            const loaderDiv = document.getElementById('loaderModern');
+            const msgDiv = document.getElementById('msg');
+            const registerBtn = document.getElementById('registerBtn');
+            const togglePassBtn = document.getElementById('togglePassword');
+
+            // ========== PASSWORD TOGGLE ==========
+            togglePassBtn.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    passwordInput.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+
+            // ========== DYNAMIC FIELDS ==========
+            const roleFields = {
+                student: `
+                    <div class="dynamic-card">
+                        <label><i class="fas fa-graduation-cap"></i> المرحلة الدراسية</label>
+                        <input type="text" id="gradeField" class="input" placeholder="مثال: أولى ثانوي, ثانية إعدادي..." />
+                    </div>
+                `,
+                parent: `
+                    <div class="dynamic-card">
+                        <label><i class="fas fa-child"></i> عدد الأبناء</label>
+                        <input type="number" id="childrenCount" class="input" placeholder="عدد الأبناء" min="1" />
+                    </div>
+                    <div class="dynamic-card" style="margin-top:0.8rem;">
+                        <label><i class="fas fa-user-graduate"></i> أسماء الأبناء (اختياري)</label>
+                        <input type="text" id="childrenNames" class="input" placeholder="أسماء الأبناء مفصولة بفاصلة" />
+                    </div>
+                `,
+                instructor: `
+                    <div class="dynamic-card">
+                        <label><i class="fas fa-chalkboard"></i> التخصص</label>
+                        <input type="text" id="specializationField" class="input" placeholder="مثال: رياضيات, علوم, برمجة..." />
+                    </div>
+                    <div class="dynamic-card" style="margin-top:0.8rem;">
+                        <label><i class="fas fa-medal"></i> سنوات الخبرة</label>
+                        <input type="number" id="experienceField" class="input" placeholder="عدد سنوات الخبرة" min="0" />
+                    </div>
+                `,
+                admin: `
+                    <div class="dynamic-card">
+                        <label><i class="fas fa-shield-alt"></i> صلاحية الإدارة</label>
+                        <input type="text" id="adminRoleField" class="input" placeholder="مثال: مدير عام, مشرف تقني..." />
+                    </div>
+                `
+            };
+
+            function updateExtraFields() {
+                const role = roleSelect.value;
+                extraContainer.innerHTML = roleFields[role] || '';
+            }
+
+            roleSelect.addEventListener('change', updateExtraFields);
+            updateExtraFields();
+
+            // ========== SHOW MESSAGE ==========
+            function showMessage(text, isSuccess = false) {
+                msgDiv.innerHTML = isSuccess ?
+                    `<i class="fas fa-check-circle"></i> ${text}` :
+                    `<i class="fas fa-exclamation-triangle"></i> ${text}`;
+
+                msgDiv.style.color = isSuccess ? '#10b981' : '#ef4444';
+                msgDiv.style.background = isSuccess ?
+                    'rgba(16,185,129,0.1)' :
+                    'rgba(239,68,68,0.1)';
+                msgDiv.style.borderRadius = '40px';
+                msgDiv.style.padding = '8px 12px';
+                msgDiv.style.border = isSuccess ?
+                    '1px solid rgba(16,185,129,0.3)' :
+                    '1px solid rgba(239,68,68,0.3)';
+
+                if (!isSuccess) {
+                    setTimeout(() => {
+                        if (msgDiv.innerHTML.includes(text)) {
+                            msgDiv.style.background = 'transparent';
+                            msgDiv.style.border = 'none';
+                            msgDiv.innerHTML = '';
+                        }
+                    }, 4000);
+                }
+            }
+
+            function clearMessage() {
+                msgDiv.innerHTML = '';
+                msgDiv.style.background = 'transparent';
+                msgDiv.style.border = 'none';
+            }
+
+            // ========== VALIDATION ==========
+            function isValidContact(contact) {
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailPattern.test(contact) || contact.length >= 6;
+            }
+
+            // ========== COLLECT FORM DATA ==========
+            function collectFormData() {
+                const role = roleSelect.value;
+                const fullName = fullNameInput.value.trim();
+                const contact = contactInput.value.trim();
+                const password = passwordInput.value;
+
+                const data = {
+                    fullName: fullName,
+                    contact: contact,
+                    password: password,
+                    role: role
+                };
+
+                if (role === 'student') {
+                    data.grade = document.getElementById('gradeField')?.value.trim() || '';
+                } else if (role === 'parent') {
+                    data.childrenCount = document.getElementById('childrenCount')?.value || '';
+                    data.childrenNames = document.getElementById('childrenNames')?.value.trim() || '';
+                } else if (role === 'instructor') {
+                    data.specialization = document.getElementById('specializationField')?.value.trim() || '';
+                    data.experience = document.getElementById('experienceField')?.value || '';
+                } else if (role === 'admin') {
+                    data.adminRole = document.getElementById('adminRoleField')?.value.trim() || '';
+                }
+
+                return data;
+            }
+
+            // ================================================================
+            //  🔥 REGISTER FUNCTION - READY FOR BACKEND (PYTHON)
+            //  👨‍💻 FOR BACKEND DEVELOPER:
+            //  Replace the fetch URL and implement your Python API endpoint.
+            //  Use Django REST, FastAPI, or Flask.
+            // ================================================================
+            function registerUser() {
+                clearMessage();
+
+                const fullName = fullNameInput.value.trim();
+                const contact = contactInput.value.trim();
+                const password = passwordInput.value;
+
+                if (!fullName || !contact || !password) {
+                    showMessage("❌ جميع الحقول المطلوبة");
+                    return;
+                }
+
+                if (password.length < 6) {
+                    showMessage("❌ كلمة المرور لازم 6 أحرف على الأقل");
+                    return;
+                }
+
+                if (!isValidContact(contact)) {
+                    showMessage("❌ بريد أو رقم غير صحيح");
+                    return;
+                }
+
+                const formData = collectFormData();
+
+                // ============================================================
+                // 🔥 BACKEND INTEGRATION - PYTHON (Django / FastAPI / Flask)
+                // ============================================================
+                /*
+                // ===== EXAMPLE: FASTAPI =====
+                const BASE_URL = "https://localhost:7057/api";
+                fetch(`${BASE_URL}/auth/register`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(formData)
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        return response.json().then(err => { throw new Error(err.detail || 'فشل التسجيل'); });
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    showMessage("✅ تم إنشاء الحساب بنجاح", true);
+                    setTimeout(() => {
+                        window.location.href = "./login.html";
+                    }, 1200);
+                })
+                .catch(error => {
+                    showMessage(`❌ ${error.message}`);
+                })
+                .finally(() => {
+                    loaderDiv.style.display = 'none';
+                    registerBtn.disabled = false;
+                });
+
+                loaderDiv.style.display = 'flex';
+                registerBtn.disabled = true;
+                */
+
+                // ============================================================
+                // 📌 EXAMPLE: PYTHON BACKEND CODE (Django)
+                // ============================================================
+                /*
+                # views.py (Django)
+                from django.contrib.auth.models import User
+                from django.contrib.auth import login
+                from django.http import JsonResponse
+                from django.views.decorators.csrf import csrf_exempt
+                import json
+
+                @csrf_exempt
+                def api_register(request):
+                    if request.method != 'POST':
+                        return JsonResponse({'error': 'Method not allowed'}, status=405)
+                    
+                    try:
+                        data = json.loads(request.body)
+                        username = data.get('contact')
+                        password = data.get('password')
+                        full_name = data.get('fullName')
+                        role = data.get('role', 'student')
+                        
+                        # Check if user exists
+                        if User.objects.filter(username=username).exists():
+                            return JsonResponse({'detail': 'البريد أو رقم الهاتف مستخدم بالفعل'}, status=400)
+                        
+                        # Create user
+                        user = User.objects.create_user(
+                            username=username,
+                            password=password,
+                            first_name=full_name
+                        )
+                        
+                        # Save role in profile (extend User model)
+                        # user.profile.role = role
+                        # user.save()
+                        
+                        return JsonResponse({
+                            'success': True,
+                            'message': 'تم إنشاء الحساب بنجاح',
+                            'user': {
+                                'id': user.id,
+                                'name': user.first_name,
+                                'username': user.username,
+                                'role': role
+                            }
+                        })
+                    except Exception as e:
+                        return JsonResponse({'detail': str(e)}, status=500)
+                */
+
+                // ============================================================
+                // 📌 EXAMPLE: PYTHON BACKEND CODE (FastAPI)
+                // ============================================================
+                /*
+                # main.py (FastAPI)
+                from fastapi import FastAPI, HTTPException
+                from pydantic import BaseModel
+                from typing import Optional
+
+                app = FastAPI()
+
+                class RegisterRequest(BaseModel):
+                    fullName: str
+                    contact: str
+                    password: str
+                    role: Optional[str] = "student"
+                    grade: Optional[str] = None
+                    childrenCount: Optional[int] = None
+                    childrenNames: Optional[str] = None
+                    specialization: Optional[str] = None
+                    experience: Optional[int] = None
+                    adminRole: Optional[str] = None
+
+                @app.post("/api/auth/register")
+                async def register_user(request: RegisterRequest):
+                    # TODO: Implement your registration logic
+                    # 1. Check if user already exists
+                    # 2. Hash password
+                    # 3. Save user to database
+                    # 4. Return success response
+                    
+                    # Example (replace with real logic):
+                    if request.contact == "test@najeh.com":
+                        raise HTTPException(status_code=400, detail="البريد مستخدم بالفعل")
+                    
+                    return {
+                        "success": True,
+                        "message": "تم إنشاء الحساب بنجاح",
+                        "user": {
+                            "id": 1,
+                            "name": request.fullName,
+                            "username": request.contact,
+                            "role": request.role
+                        }
+                    }
+                */
+
+                // ============================================================
+                // 📌 DEMO MODE - Replace with real backend
+                // ============================================================
+                loaderDiv.style.display = "flex";
+                registerBtn.disabled = true;
+
+                console.log("📦 البيانات المرسلة للباك اند:", formData);
+
+                setTimeout(() => {
+                    loaderDiv.style.display = "none";
+                    registerBtn.disabled = false;
+
+                    showMessage("✅ تم إنشاء الحساب بنجاح (محاكاة)", true);
+
+                    // Save demo data
+                    localStorage.setItem("userName", fullName);
+                    localStorage.setItem("userRole", formData.role);
+                    localStorage.setItem("userEmail", contact);
+                    localStorage.setItem("lastEmail", contact);
+
+                    setTimeout(() => {
+                        window.location.href = "./login.html";
+                    }, 1200);
+
+                }, 1500);
+            }
+
+            // ========== EVENTS ==========
+            registerBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                registerUser();
+            });
+
+            const inputs = [fullNameInput, contactInput, passwordInput];
+            inputs.forEach(i => i.addEventListener("input", clearMessage));
+
+            document.querySelectorAll('.input, .select-role').forEach(el => {
+                el.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        registerUser();
+                    }
+                });
+            });
+
+            console.log("✅ صفحة التسجيل جاهزة للباك اند (Python)");
+            console.log("📌 الدور المحدد:", roleSelect.value);
+
+        })();
+    </script>
+
+</body>
+</html>

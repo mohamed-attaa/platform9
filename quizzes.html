@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>اختبار الكورس | منصة ناجح التعليمية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== RESET & ROOT ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sky-top: #4fc3f7;
+            --sky-mid: #7bd9f0;
+            --sky-bottom: #ffe29a;
+            --sun: #ffc93c;
+            --grape: #6c4ab6;
+            --grape-dark: #4a3080;
+            --coral: #ff6f61;
+            --mint: #3ddc97;
+            --cream: #fffdf6;
+            --ink: #2e2350;
+            --shadow: 0 12px 30px rgba(46, 35, 80, .18);
+            --radius: 28px;
+            --radius-sm: 16px;
+            --transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, .display {
+            font-family: 'Baloo Bhaijaan 2', sans-serif;
+            color: var(--grape-dark);
+            margin: 0;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; margin: 0; padding: 0; }
+        img, svg { display: block; max-width: 100%; }
+        button { font-family: inherit; cursor: pointer; border: none; }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .bg-animation .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.2;
+            animation: orbFloat 18s ease-in-out infinite alternate;
+        }
+        .bg-animation .orb:nth-child(1) {
+            width: 600px;
+            height: 600px;
+            background: #6C63FF;
+            top: -10%;
+            left: -10%;
+            animation-duration: 22s;
+        }
+        .bg-animation .orb:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            background: #00D4FF;
+            bottom: -10%;
+            right: -10%;
+            animation-duration: 26s;
+            animation-delay: -5s;
+        }
+        .bg-animation .orb:nth-child(3) {
+            width: 400px;
+            height: 400px;
+            background: #FFD166;
+            top: 40%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-duration: 30s;
+            animation-delay: -10s;
+            opacity: 0.1;
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(80px, -60px) scale(1.2); }
+        }
+
+        /* ===== FLOATING ICONS ===== */
+        .floating-icons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .float-item {
+            position: absolute;
+            color: rgba(108, 99, 255, 0.05);
+            font-size: 2.5rem;
+            animation: floatHorizontal 18s infinite ease-in-out;
+        }
+        @keyframes floatHorizontal {
+            0% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+            25% { transform: translateX(25px) translateY(-18px) rotate(8deg); }
+            50% { transform: translateX(-15px) translateY(-30px) rotate(-5deg); }
+            75% { transform: translateX(20px) translateY(-10px) rotate(10deg); }
+            100% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+        }
+        .float-item:nth-child(1) { top: 12%; left: 3%; font-size: 3rem; animation-duration: 18s; }
+        .float-item:nth-child(2) { top: 25%; right: 5%; font-size: 2.5rem; animation-duration: 14s; animation-delay: 2s; }
+        .float-item:nth-child(3) { bottom: 18%; left: 8%; font-size: 4rem; animation-duration: 22s; animation-delay: 1s; }
+        .float-item:nth-child(4) { top: 60%; right: 12%; font-size: 2rem; animation-duration: 16s; animation-delay: 4s; }
+        .float-item:nth-child(5) { top: 8%; right: 20%; font-size: 2.2rem; animation-duration: 19s; animation-delay: 0.5s; }
+        .float-item:nth-child(6) { bottom: 35%; left: 15%; font-size: 3.2rem; animation-duration: 21s; animation-delay: 3s; }
+
+        @keyframes floatIcon {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 5%;
+            background: rgba(255, 253, 246, .85);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(108, 74, 182, .08);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--grape-dark);
+            font-family: 'Baloo Bhaijaan 2', sans-serif;
+            text-decoration: none;
+        }
+        .logo .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--coral);
+        }
+        nav ul {
+            display: flex;
+            gap: 34px;
+            font-weight: 700;
+            font-size: .98rem;
+            color: var(--ink);
+        }
+        nav a {
+            position: relative;
+            padding: 4px 0;
+            transition: color .25s;
+        }
+        nav a::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 0;
+            height: 3px;
+            border-radius: 3px;
+            background: var(--coral);
+            transition: width .28s ease;
+        }
+        nav a:hover {
+            color: var(--coral);
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        nav a.active {
+            color: var(--coral);
+        }
+        nav a.active::after {
+            width: 100%;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 26px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 1rem;
+            transition: transform .18s ease, box-shadow .18s ease;
+            white-space: nowrap;
+            font-family: 'Tajawal', sans-serif;
+        }
+        .btn:active { transform: scale(.94); }
+        .btn-primary {
+            background: var(--coral);
+            color: #fff;
+            box-shadow: 0 8px 0 #d1483c, 0 14px 24px rgba(255, 111, 97, .35);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 11px 0 #d1483c, 0 18px 28px rgba(255, 111, 97, .4);
+        }
+        .btn-primary:active {
+            box-shadow: 0 3px 0 #d1483c;
+            transform: translateY(2px) scale(.98);
+        }
+        .btn-ghost {
+            background: transparent;
+            color: var(--grape-dark);
+            border: 2px solid var(--grape-dark);
+        }
+        .btn-ghost:hover {
+            background: var(--grape-dark);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            padding: 6px;
+        }
+        .burger span {
+            width: 26px;
+            height: 3px;
+            background: var(--grape-dark);
+            border-radius: 3px;
+        }
+
+        /* ===== QUIZ WRAPPER ===== */
+        .quiz-wrapper {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        .quiz-header h1 {
+            font-size: clamp(1.6rem, 5vw, 2.2rem);
+            font-weight: 900;
+            color: var(--grape-dark);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .quiz-header h1 i { color: var(--coral); }
+        .quiz-header p {
+            color: #5b527a;
+            margin-top: 8px;
+            font-size: 1.05rem;
+        }
+
+        /* ===== QUESTION CARD ===== */
+        .question-card {
+            background: #fff;
+            border-radius: var(--radius);
+            border: 3px solid rgba(108, 74, 182, 0.12);
+            margin-bottom: 24px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+        .question-card:hover {
+            border-color: var(--grape);
+            transform: translateY(-3px);
+        }
+        .question-header {
+            background: rgba(108, 74, 182, 0.06);
+            padding: 16px 22px;
+            border-right: 5px solid var(--grape);
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--grape-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .question-header .points {
+            background: rgba(255, 111, 97, 0.12);
+            color: var(--coral);
+            padding: 3px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .question-body {
+            padding: 22px 24px;
+        }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 18px;
+            background: rgba(46, 35, 80, 0.03);
+            border: 2px solid rgba(46, 35, 80, 0.08);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .option-item:hover {
+            border-color: var(--grape);
+            background: rgba(108, 74, 182, 0.06);
+        }
+        .option-item input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--coral);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .option-item label {
+            flex: 1;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--ink);
+        }
+
+        /* ===== FEEDBACK STATES ===== */
+        .question-card.correct {
+            border-color: #10b981;
+        }
+        .question-card.correct .question-header {
+            border-right-color: #10b981;
+            background: rgba(16, 185, 129, 0.08);
+        }
+        .question-card.wrong {
+            border-color: #ef4444;
+        }
+        .question-card.wrong .question-header {
+            border-right-color: #ef4444;
+            background: rgba(239, 68, 68, 0.08);
+        }
+        .correct-answer-hint {
+            margin-top: 14px;
+            padding: 10px 16px;
+            background: rgba(108, 74, 182, 0.06);
+            border-radius: var(--radius-sm);
+            border-right: 3px solid var(--grape);
+            color: var(--grape-dark);
+            font-size: 0.9rem;
+        }
+        .correct-answer-hint i {
+            margin-left: 8px;
+            color: var(--coral);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-submit {
+            background: var(--coral);
+            color: #fff;
+            border: none;
+            padding: 16px 30px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: var(--transition);
+            font-family: 'Tajawal', sans-serif;
+            box-shadow: 0 8px 0 #d1483c, 0 14px 24px rgba(255, 111, 97, .35);
+        }
+        .btn-submit:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 11px 0 #d1483c, 0 18px 28px rgba(255, 111, 97, .4);
+        }
+        .btn-submit:active {
+            transform: translateY(2px) scale(.98);
+            box-shadow: 0 3px 0 #d1483c;
+        }
+
+        /* ===== RESULT CARD ===== */
+        .result-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 32px;
+            margin-top: 30px;
+            text-align: center;
+            display: none;
+            box-shadow: var(--shadow);
+            border: 3px solid rgba(46, 35, 80, 0.08);
+        }
+        .result-card.success {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.04);
+        }
+        .result-card.fail {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.04);
+        }
+        .result-card i {
+            font-size: 3rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .result-card.success i { color: #10b981; }
+        .result-card.fail i { color: #ef4444; }
+        .result-card h2 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+            color: var(--grape-dark);
+        }
+        .result-card p {
+            color: #5b527a;
+            font-size: 1.05rem;
+            margin: 4px 0;
+        }
+        .result-card .score-highlight {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--coral);
+        }
+        .btn-retry {
+            background: rgba(46, 35, 80, 0.06);
+            color: var(--ink);
+            border: 2px solid var(--grape);
+            padding: 12px 30px;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: var(--transition);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+        }
+        .btn-retry:hover {
+            background: var(--grape);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* ===== LOADER ===== */
+        .loader {
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 1.2rem;
+            color: var(--grape);
+        }
+        .loader i {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 16px;
+            color: var(--coral);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--grape-dark);
+            color: #e6defe;
+            padding: 60px 5% 26px;
+            position: relative;
+            background-image: radial-gradient(circle at 15% 20%, rgba(255, 255, 255, .04), transparent 40%);
+        }
+        .footer-grid {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, .12);
+        }
+        .footer-col h4 {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            font-family: 'Baloo Bhaijaan 2', sans-serif;
+        }
+        .footer-col p, .footer-col a {
+            color: #cabdf0;
+            font-size: .95rem;
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: #fff; }
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .footer-social a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .25s, transform .25s;
+            color: #cabdf0;
+            font-size: 1.1rem;
+        }
+        .footer-social a:hover {
+            background: var(--coral);
+            transform: translateY(-3px);
+            color: #fff;
+        }
+        .newsletter-box {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .newsletter-box input {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            min-width: 150px;
+        }
+        .newsletter-box input::placeholder { color: #a698d1; }
+        .newsletter-box button {
+            padding: 12px 24px;
+            border-radius: 40px;
+            border: none;
+            background: var(--coral);
+            color: #fff;
+            font-weight: 800;
+            font-family: 'Tajawal', sans-serif;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .newsletter-box button:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(255, 111, 97, 0.3); }
+        .footer-bottom {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: .85rem;
+            color: #a698d1;
+        }
+
+        /* ===== FLOATING BUTTONS ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 56px;
+            height: 56px;
+            background: var(--coral);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1001;
+            animation: floatIcon 2.5s infinite;
+            transition: var(--transition);
+            box-shadow: 0 8px 30px rgba(255, 111, 97, 0.4);
+            border: none;
+        }
+        .whatsapp-float i {
+            font-size: 1.8rem;
+            color: #fff;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+        .scroll-top {
+            position: fixed;
+            bottom: 96px;
+            right: 28px;
+            background: var(--grape);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1001;
+            color: #fff;
+            transform: translateY(20px);
+            border: none;
+        }
+        .scroll-top.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .scroll-top:hover {
+            transform: translateY(-4px) scale(1.05);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 980px) {
+            nav { display: none; }
+            .burger { display: flex; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .header-actions .btn { display: none; }
+            .quiz-wrapper { margin: 20px 12px; padding: 12px; }
+            .question-header { font-size: 0.95rem; padding: 14px 16px; flex-wrap: wrap; gap: 8px; }
+            .question-body { padding: 16px; }
+            .option-item { padding: 8px 14px; }
+            .result-card { padding: 24px 16px; }
+            .result-card h2 { font-size: 1.3rem; }
+        }
+        @media (max-width: 560px) {
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+            .quiz-header h1 { font-size: 1.3rem; }
+            .btn-submit { font-size: 0.95rem; padding: 14px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== ANIMATED BACKGROUND ===== -->
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- ===== FLOATING ICONS ===== -->
+    <div class="floating-icons">
+        <div class="float-item"><i class="fas fa-calculator"></i></div>
+        <div class="float-item"><i class="fas fa-chalkboard-user"></i></div>
+        <div class="float-item"><i class="fas fa-shapes"></i></div>
+        <div class="float-item"><i class="fas fa-star"></i></div>
+        <div class="float-item"><i class="fas fa-rocket"></i></div>
+        <div class="float-item"><i class="fas fa-book-open"></i></div>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <a href="index.html" class="logo">
+            <span class="dot"></span> ناجح
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="courses.html" class="active">الكورسات</a></li>
+                <li><a href="./dist/Dashboard.html">لوحة التحكم</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="./login.html" class="btn btn-ghost" style="padding:10px 22px;">تسجيل الدخول</a>
+            <a href="./register.html" class="btn btn-primary">ابدأ مجانًا</a>
+            <button class="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <!-- ===== QUIZ WRAPPER ===== -->
+    <div class="quiz-wrapper">
+        <div class="quiz-header">
+            <h1>
+                <i class="fas fa-pen-fancy"></i>
+                <span id="courseTitle">اختبار الكورس</span>
+            </h1>
+            <p id="courseDesc">أجب عن جميع الأسئلة للحصول على نتيجتك</p>
+        </div>
+
+        <div id="questionsContainer">
+            <div class="loader">
+                <i class="fas fa-spinner fa-pulse"></i>
+                جاري تحميل الأسئلة...
+            </div>
+        </div>
+
+        <button id="submitBtn" class="btn-submit" style="display: none;">
+            <i class="fas fa-check-circle"></i> تصحيح الاختبار
+        </button>
+
+        <div id="resultBox" class="result-card"></div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4><i class="fas fa-graduation-cap"></i> منصة ناجح</h4>
+                <p>منصة تعليمية ذكية متكاملة للمرحلة الإعدادية، تهدف إلى تمكين الطلاب من تحقيق التفوق الدراسي من خلال محتوى تفاعلي ومتميز.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p style="margin-top:10px;">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:info@najeh.com" style="color:var(--coral);text-decoration:none;">
+                        info@najeh.com
+                    </a>
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <a href="index.html">الرئيسية</a>
+                <a href="courses.html">الكورسات</a>
+                <a href="./login.html">تسجيل الدخول</a>
+                <a href="./register.html">إنشاء حساب</a>
+            </div>
+            <div class="footer-col">
+                <h4><i class="fas fa-envelope-open"></i> النشرة البريدية</h4>
+                <p style="font-size:0.9rem;margin-bottom:8px;">اشترك لتصلك أحدث الكورسات والعروض</p>
+                <div class="newsletter-box">
+                    <input type="email" id="newsletterEmail" placeholder="بريدك الإلكتروني">
+                    <button id="newsletterSubmitBtn"><i class="fas fa-paper-plane"></i> إرسال</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 منصة ناجح التعليمية - جميع الحقوق محفوظة</span>
+            <span>صُنع بحب من أجل أطفالنا 💜</span>
+        </div>
+    </footer>
+
+    <!-- ===== FLOATING BUTTONS ===== -->
+    <div class="whatsapp-float" id="whatsappBtn">
+        <i class="fab fa-whatsapp"></i>
+    </div>
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // ================================================================
+        //  🚀 PURE FRONTEND - READY FOR BACKEND INTEGRATION
+        //  👨‍💻 FOR BACKEND DEVELOPER:
+        //  1. Replace the sampleCourseData with your API response.
+        //  2. Implement the logic for submitting results to the server.
+        //  3. Handle authentication and user progress tracking.
+        // ================================================================
+
+        // ===== GET COURSE ID FROM URL =====
+        const urlParams = new URLSearchParams(window.location.search);
+        const courseId = urlParams.get('id') || '1';
+
+        // ===== SAMPLE DATA - المرحلة الإعدادية (جميع المواد) =====
+        const sampleCourseData = {
+            id: 1,
+            title: "اختبار شامل - المرحلة الإعدادية",
+            description: "اختبر معلوماتك في جميع المواد الدراسية للمرحلة الإعدادية",
+            sections: [
+                {
+                    id: 1,
+                    title: "الرياضيات",
+                    lessons: [
+                        {
+                            id: 1,
+                            title: "الجبر والهندسة",
+                            quizzes: [
+                                {
+                                    id: 1,
+                                    title: "اختبار الرياضيات",
+                                    questions: [
+                                        {
+                                            id: 1,
+                                            questionText: "ما هو ناتج (3x + 5) عندما x = 4؟",
+                                            points: 2,
+                                            options: [
+                                                { id: 1, text: "12", isCorrect: false },
+                                                { id: 2, text: "17", isCorrect: true },
+                                                { id: 3, text: "20", isCorrect: false },
+                                                { id: 4, text: "15", isCorrect: false }
+                                            ]
+                                        },
+                                        {
+                                            id: 2,
+                                            questionText: "ما هي مساحة المثلث الذي قاعدته 8 سم وارتفاعه 5 سم؟",
+                                            points: 2,
+                                            options: [
+                                                { id: 5, text: "20 سم²", isCorrect: true },
+                                                { id: 6, text: "40 سم²", isCorrect: false },
+                                                { id: 7, text: "13 سم²", isCorrect: false },
+                                                { id: 8, text: "30 سم²", isCorrect: false }
+                                            ]
+                                        },
+                                        {
+                                            id: 3,
+                                            questionText: "ما هو ناتج ¾ × ⅔؟",
+                                            points: 2,
+                                            options: [
+                                                { id: 9, text: "½", isCorrect: true },
+                                                { id: 10, text: "⅓", isCorrect: false },
+                                                { id: 11, text: "¼", isCorrect: false },
+                                                { id: 12, text: "⅚", isCorrect: false }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "اللغة العربية",
+                    lessons: [
+                        {
+                            id: 2,
+                            title: "النحو والبلاغة",
+                            quizzes: [
+                                {
+                                    id: 2,
+                                    title: "اختبار اللغة العربية",
+                                    questions: [
+                                        {
+                                            id: 4,
+                                            questionText: "ما هو إعراب كلمة 'المعلم' في جملة 'جاء المعلم'؟",
+                                            points: 2,
+                                            options: [
+                                                { id: 13, text: "مفعول به", isCorrect: false },
+                                                { id: 14, text: "فاعل مرفوع", isCorrect: true },
+                                                { id: 15, text: "مبتدأ مرفوع", isCorrect: false },
+                                                { id: 16, text: "خبر مرفوع", isCorrect: false }
+                                            ]
+                                        },
+                                        {
+                                            id: 5,
+                                            questionText: "أي من التالي يعتبر من أساليب البلاغة؟",
+                                            points: 2,
+                                            options: [
+                                                { id: 17, text: "النحو", isCorrect: false },
+                                                { id: 18, text: "الصرف", isCorrect: false },
+                                                { id: 19, text: "الاستعارة", isCorrect: true },
+                                                { id: 20, text: "الإملاء", isCorrect: false }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 3,
+                    title: "العلوم",
+                    lessons: [
+                        {
+                            id: 3,
+                            title: "الفيزياء والكيمياء",
+                            quizzes: [
+                                {
+                                    id: 3,
+                                    title: "اختبار العلوم",
+                                    questions: [
+                                        {
+                                            id: 6,
+                                            questionText: "ما هي وحدة قياس القوة؟",
+                                            points: 2,
+                                            options: [
+                                                { id: 21, text: "نيوتن", isCorrect: true },
+                                                { id: 22, text: "جول", isCorrect: false },
+                                                { id: 23, text: "واط", isCorrect: false },
+                                                { id: 24, text: "فولت", isCorrect: false }
+                                            ]
+                                        },
+                                        {
+                                            id: 7,
+                                            questionText: "ما هو العنصر الكيميائي الذي رمزه 'O'؟",
+                                            points: 2,
+                                            options: [
+                                                { id: 25, text: "الذهب", isCorrect: false },
+                                                { id: 26, text: "الأكسجين", isCorrect: true },
+                                                { id: 27, text: "الفضة", isCorrect: false },
+                                                { id: 28, text: "الحديد", isCorrect: false }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 4,
+                    title: "اللغة الإنجليزية",
+                    lessons: [
+                        {
+                            id: 4,
+                            title: "القواعد والمفردات",
+                            quizzes: [
+                                {
+                                    id: 4,
+                                    title: "اختبار اللغة الإنجليزية",
+                                    questions: [
+                                        {
+                                            id: 8,
+                                            questionText: "Choose the correct sentence:",
+                                            points: 2,
+                                            options: [
+                                                { id: 29, text: "She go to school", isCorrect: false },
+                                                { id: 30, text: "She goes to school", isCorrect: true },
+                                                { id: 31, text: "She going to school", isCorrect: false },
+                                                { id: 32, text: "She went to school", isCorrect: false }
+                                            ]
+                                        },
+                                        {
+                                            id: 9,
+                                            questionText: "What is the past tense of 'eat'?",
+                                            points: 2,
+                                            options: [
+                                                { id: 33, text: "eated", isCorrect: false },
+                                                { id: 34, text: "ate", isCorrect: true },
+                                                { id: 35, text: "eaten", isCorrect: false },
+                                                { id: 36, text: "eating", isCorrect: false }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 5,
+                    title: "الدراسات الاجتماعية",
+                    lessons: [
+                        {
+                            id: 5,
+                            title: "التاريخ والجغرافيا",
+                            quizzes: [
+                                {
+                                    id: 5,
+                                    title: "اختبار الدراسات الاجتماعية",
+                                    questions: [
+                                        {
+                                            id: 10,
+                                            questionText: "ما هي عاصمة مصر؟",
+                                            points: 2,
+                                            options: [
+                                                { id: 37, text: "الإسكندرية", isCorrect: false },
+                                                { id: 38, text: "القاهرة", isCorrect: true },
+                                                { id: 39, text: "الجيزة", isCorrect: false },
+                                                { id: 40, text: "الأقصر", isCorrect: false }
+                                            ]
+                                        },
+                                        {
+                                            id: 11,
+                                            questionText: "أين تقع هضبة الجيزة؟",
+                                            points: 2,
+                                            options: [
+                                                { id: 41, text: "في صعيد مصر", isCorrect: false },
+                                                { id: 42, text: "في مصر السفلى", isCorrect: true },
+                                                { id: 43, text: "في سيناء", isCorrect: false },
+                                                { id: 44, text: "في البحر الأحمر", isCorrect: false }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // ===== STATE =====
+        let allQuestions = [];
+        let userSelections = {};
+
+        // ===== LOAD QUIZ =====
+        function loadQuiz() {
+            try {
+                // Update header
+                document.getElementById('courseTitle').innerText = sampleCourseData.title;
+                document.getElementById('courseDesc').innerText = sampleCourseData.description;
+
+                // Extract all questions from sections
+                let questionsTemp = [];
+                const sections = sampleCourseData.sections || [];
+                for (const sec of sections) {
+                    for (const lesson of (sec.lessons || [])) {
+                        for (const quiz of (lesson.quizzes || [])) {
+                            for (const q of (quiz.questions || [])) {
+                                questionsTemp.push({
+                                    id: q.id,
+                                    text: q.questionText,
+                                    points: q.points || 1,
+                                    options: q.options.map(opt => ({
+                                        id: opt.id,
+                                        text: opt.text,
+                                        isCorrect: opt.isCorrect
+                                    }))
+                                });
+                            }
+                        }
+                    }
+                }
+
+                if (questionsTemp.length === 0) {
+                    document.getElementById('questionsContainer').innerHTML = `
+                        <div class="loader">
+                            <i class="fas fa-exclamation-circle"></i>
+                            لا توجد اختبارات متاحة لهذا الكورس
+                        </div>
+                    `;
+                    return;
+                }
+
+                allQuestions = questionsTemp;
+                renderQuestions();
+                document.getElementById('submitBtn').style.display = 'block';
+            } catch (err) {
+                console.error(err);
+                document.getElementById('questionsContainer').innerHTML = `
+                    <div class="loader" style="color:#ef4444;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        حدث خطأ في تحميل الأسئلة
+                    </div>
+                `;
+            }
+        }
+
+        // ===== RENDER QUESTIONS =====
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+
+            allQuestions.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.dataset.qid = q.id;
+
+                card.innerHTML = `
+                    <div class="question-header">
+                        <span>
+                            <i class="fas fa-question-circle" style="color:var(--grape);margin-left:10px;"></i>
+                            سؤال ${idx + 1}
+                        </span>
+                        <span class="points">
+                            <i class="fas fa-star"></i> ${q.points} نقطة
+                        </span>
+                    </div>
+                    <div class="question-body">
+                        <p style="font-size:1.05rem;margin-bottom:16px;font-weight:600;">
+                            ${q.text}
+                        </p>
+                        <div class="options-list" id="options-${q.id}">
+                            ${q.options.map(opt => `
+                                <div class="option-item">
+                                    <input type="radio" name="q_${q.id}" value="${opt.id}" id="opt_${opt.id}">
+                                    <label for="opt_${opt.id}">${opt.text}</label>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            // Attach change events
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const questionCard = e.target.closest('.question-card');
+                    const qid = parseInt(questionCard.dataset.qid);
+                    const selectedVal = parseInt(e.target.value);
+                    userSelections[qid] = selectedVal;
+                });
+            });
+        }
+
+        // ===== CORRECT QUIZ =====
+        function correctQuiz() {
+            // Check if all questions are answered
+            const unanswered = allQuestions.filter(q => !userSelections[q.id]);
+            if (unanswered.length > 0) {
+                alert(`⚠️ لم تجب على ${unanswered.length} سؤال/أسئلة. الرجاء الإجابة على جميع الأسئلة أولاً.`);
+                return;
+            }
+
+            let totalPoints = 0;
+            let earnedPoints = 0;
+            const results = [];
+
+            for (const q of allQuestions) {
+                totalPoints += q.points;
+                const selectedOptId = userSelections[q.id];
+                const selectedOpt = q.options.find(opt => opt.id === selectedOptId);
+                const isCorrect = selectedOpt ? selectedOpt.isCorrect : false;
+                if (isCorrect) earnedPoints += q.points;
+
+                results.push({
+                    questionId: q.id,
+                    questionText: q.text,
+                    points: q.points,
+                    selectedOptionId: selectedOptId,
+                    selectedText: selectedOpt?.text || '',
+                    isCorrect: isCorrect,
+                    correctOptionText: q.options.find(opt => opt.isCorrect)?.text || ''
+                });
+            }
+
+            const percentage = totalPoints > 0 ? (earnedPoints / totalPoints) * 100 : 0;
+            const passingScore = 60;
+            const isPassed = percentage >= passingScore;
+
+            // Show result
+            const resultDiv = document.getElementById('resultBox');
+            resultDiv.style.display = 'block';
+            resultDiv.className = `result-card ${isPassed ? 'success' : 'fail'}`;
+
+            resultDiv.innerHTML = `
+                <i class="fas ${isPassed ? 'fa-trophy' : 'fa-frown'}"></i>
+                <h2>${isPassed ? '🎉 تهانينا! لقد اجتزت الاختبار' : '😓 للأسف لم تجتز الاختبار'}</h2>
+                <p>
+                    درجتك: <span class="score-highlight">${earnedPoints}</span> من ${totalPoints}
+                    <span style="display:block;font-size:1.2rem;color:#5b527a;">
+                        (${percentage.toFixed(1)}%)
+                    </span>
+                </p>
+                <p style="font-size:0.9rem;color:#5b527a;">
+                    درجة النجاح المطلوبة: ${passingScore}%
+                </p>
+                <button class="btn-retry" onclick="location.reload()">
+                    <i class="fas fa-redo-alt"></i> إعادة المحاولة
+                </button>
+            `;
+
+            // Add visual feedback to each question
+            for (const res of results) {
+                const questionCard = document.querySelector(`.question-card[data-qid='${res.questionId}']`);
+                if (!questionCard) continue;
+
+                questionCard.classList.remove('correct', 'wrong');
+                if (res.isCorrect) {
+                    questionCard.classList.add('correct');
+                } else {
+                    questionCard.classList.add('wrong');
+
+                    // Show correct answer
+                    const body = questionCard.querySelector('.question-body');
+                    if (body && !body.querySelector('.correct-answer-hint')) {
+                        const hint = document.createElement('div');
+                        hint.className = 'correct-answer-hint';
+                        hint.innerHTML = `
+                            <i class="fas fa-lightbulb"></i>
+                            الإجابة الصحيحة: ${res.correctOptionText}
+                        `;
+                        body.appendChild(hint);
+                    }
+                }
+            }
+
+            // Disable submit button
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('submitBtn').style.opacity = '0.6';
+            document.getElementById('submitBtn').style.cursor = 'not-allowed';
+        }
+
+        // ================================================================
+        //  UI Interactions
+        // ================================================================
+
+        // Submit Button
+        document.getElementById('submitBtn').addEventListener('click', correctQuiz);
+
+        // WhatsApp
+        document.getElementById('whatsappBtn').addEventListener('click', () => {
+            window.open('https://wa.me/201557854833?text=مرحباً أرغب في الاستفسار عن منصة ناجح التعليمية', '_blank');
+        });
+
+        // Scroll Top
+        const scrollBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            scrollBtn.classList.toggle('show', window.scrollY > 400);
+        });
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Mobile Menu
+        const burger = document.querySelector('.burger');
+        const nav = document.querySelector('nav');
+        if (burger && nav) {
+            burger.addEventListener('click', () => {
+                if (nav.style.display === 'block') {
+                    nav.style.display = 'none';
+                } else {
+                    nav.style.display = 'block';
+                    nav.style.position = 'absolute';
+                    nav.style.top = '64px';
+                    nav.style.right = '0';
+                    nav.style.left = '0';
+                    nav.style.background = '#fffdf6';
+                    nav.style.padding = '20px';
+                    nav.style.boxShadow = '0 10px 20px rgba(46,35,80,.12)';
+                    nav.style.borderRadius = '16px';
+                    nav.querySelector('ul').style.flexDirection = 'column';
+                    nav.querySelector('ul').style.gap = '18px';
+                    nav.querySelector('ul').style.textAlign = 'center';
+                }
+            });
+        }
+
+        // Newsletter
+        document.getElementById('newsletterSubmitBtn').addEventListener('click', () => {
+            const email = document.getElementById('newsletterEmail').value.trim();
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert('يرجى إدخال بريد إلكتروني صحيح');
+                return;
+            }
+            alert(`📧 تم استلام بريدك: ${email}\n(سيتم إضافتك إلى القائمة البريدية بعد ربط الـ API)`);
+            document.getElementById('newsletterEmail').value = '';
+        });
+
+        // ===== INIT =====
+        loadQuiz();
+    </script>
+</body>
+</html>

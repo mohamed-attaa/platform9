@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes" />
+    <title>تسجيل الدخول | منصة ناجح التعليمية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== RESET & ROOT ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sky-top: #4fc3f7;
+            --sky-mid: #7bd9f0;
+            --sky-bottom: #ffe29a;
+            --sun: #ffc93c;
+            --grape: #6c4ab6;
+            --grape-dark: #4a3080;
+            --coral: #ff6f61;
+            --mint: #3ddc97;
+            --cream: #fffdf6;
+            --ink: #2e2350;
+            --shadow: 0 12px 30px rgba(46, 35, 80, .18);
+            --radius: 28px;
+            --radius-sm: 16px;
+            --transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(circle at 10% 30%, #0a0f2a, #030617);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .display {
+            font-family: 'Baloo Bhaijaan 2', sans-serif;
+            color: var(--grape-dark);
+            margin: 0;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .bg-animation .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.2;
+            animation: orbFloat 18s ease-in-out infinite alternate;
+        }
+        .bg-animation .orb:nth-child(1) {
+            width: 600px;
+            height: 600px;
+            background: #6C63FF;
+            top: -10%;
+            left: -10%;
+            animation-duration: 22s;
+        }
+        .bg-animation .orb:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            background: #00D4FF;
+            bottom: -10%;
+            right: -10%;
+            animation-duration: 26s;
+            animation-delay: -5s;
+        }
+        .bg-animation .orb:nth-child(3) {
+            width: 400px;
+            height: 400px;
+            background: #FFD166;
+            top: 40%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-duration: 30s;
+            animation-delay: -10s;
+            opacity: 0.1;
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(80px, -60px) scale(1.2); }
+        }
+
+        /* ===== FLOATING ICONS ===== */
+        .floating-icons {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .floating-icons i {
+            position: absolute;
+            color: rgba(108, 99, 255, 0.04);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            animation: floatAround 18s infinite ease-in-out;
+        }
+        @keyframes floatAround {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-40px) rotate(15deg); opacity: 0.6; }
+            100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+        }
+        .floating-icons i:nth-child(1) { top: 15%; left: 5%; animation-duration: 20s; }
+        .floating-icons i:nth-child(2) { top: 30%; right: 8%; animation-duration: 16s; animation-delay: 2s; }
+        .floating-icons i:nth-child(3) { bottom: 25%; left: 10%; animation-duration: 22s; }
+        .floating-icons i:nth-child(4) { bottom: 35%; right: 12%; animation-duration: 18s; animation-delay: 1s; }
+        .floating-icons i:nth-child(5) { top: 60%; left: 45%; animation-duration: 24s; }
+
+        /* ===== MAIN CARD ===== */
+        .glass-card {
+            width: 100%;
+            max-width: 480px;
+            background: rgba(255, 253, 246, 0.85);
+            backdrop-filter: blur(16px);
+            border-radius: 2rem;
+            border: 2px solid rgba(108, 74, 182, 0.15);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(108, 74, 182, 0.1);
+            padding: 2rem 1.8rem;
+            transition: transform 0.3s ease, box-shadow 0.4s;
+            animation: floatUp 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            z-index: 2;
+            position: relative;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 35px 55px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(108, 74, 182, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* ===== LOGO AREA ===== */
+        .logo-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 0.5rem;
+        }
+        .logo-area i {
+            font-size: 2.2rem;
+            color: var(--coral);
+        }
+        .logo-area h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--grape-dark);
+        }
+
+        h2 {
+            font-size: clamp(1.4rem, 5vw, 1.8rem);
+            font-weight: 800;
+            text-align: center;
+            color: var(--grape-dark);
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        h2 i {
+            color: var(--coral);
+            font-size: 1.6rem;
+        }
+
+        .sub {
+            text-align: center;
+            color: #5b527a;
+            font-size: 0.85rem;
+            margin-bottom: 1.8rem;
+            border-bottom: 1px dashed rgba(108, 74, 182, 0.2);
+            display: inline-block;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 6px;
+        }
+
+        /* ===== ROLE SELECTOR ===== */
+        .role-selector {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin: 12px 0 16px;
+            flex-wrap: wrap;
+        }
+        .role-option {
+            padding: 6px 14px;
+            border-radius: 30px;
+            border: 2px solid rgba(108, 74, 182, 0.2);
+            background: rgba(255, 255, 255, 0.5);
+            color: var(--grape-dark);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .role-option:hover {
+            border-color: var(--coral);
+            transform: translateY(-2px);
+        }
+        .role-option.active {
+            border-color: var(--coral);
+            background: rgba(255, 111, 97, 0.12);
+            color: var(--coral);
+            box-shadow: 0 0 20px rgba(255, 111, 97, 0.1);
+        }
+
+        /* ===== INPUTS ===== */
+        .input-group {
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--coral);
+            font-size: 1rem;
+            pointer-events: none;
+            transition: 0.2s;
+            z-index: 1;
+        }
+
+        .input {
+            width: 100%;
+            padding: 14px 45px 14px 18px;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid rgba(108, 74, 182, 0.12);
+            border-radius: 1.2rem;
+            outline: none;
+            color: var(--ink);
+            transition: all 0.25s ease;
+            font-weight: 500;
+        }
+
+        .input:focus {
+            border-color: var(--coral);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 0 0 3px rgba(255, 111, 97, 0.15);
+            transform: scale(1.01);
+        }
+
+        .input::placeholder {
+            color: #9aaec7;
+            font-weight: 400;
+            font-size: 0.9rem;
+        }
+
+        /* ===== PASSWORD TOGGLE ===== */
+        .toggle-pass {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #9aaec7;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+            z-index: 2;
+        }
+        .toggle-pass:hover {
+            color: var(--coral);
+        }
+
+        /* ===== BUTTON ===== */
+        .btn-glow {
+            width: 100%;
+            background: var(--coral);
+            border: none;
+            padding: 14px;
+            border-radius: 2rem;
+            font-weight: 800;
+            font-size: 1.1rem;
+            font-family: 'Tajawal', sans-serif;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+            box-shadow: 0 8px 0 #d1483c, 0 14px 24px rgba(255, 111, 97, .35);
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 11px 0 #d1483c, 0 18px 28px rgba(255, 111, 97, .4);
+        }
+
+        .btn-glow:active {
+            transform: translateY(2px) scale(.98);
+            box-shadow: 0 3px 0 #d1483c;
+        }
+
+        .btn-glow:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ===== LOADER ===== */
+        .loader-modern {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 18px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 8px 16px;
+            border-radius: 60px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .loader-modern span {
+            width: 8px;
+            height: 8px;
+            background: var(--coral);
+            border-radius: 50%;
+            display: inline-block;
+            animation: wave 1.2s infinite ease-in-out both;
+        }
+
+        .loader-modern span:nth-child(1) { animation-delay: -0.32s; }
+        .loader-modern span:nth-child(2) { animation-delay: -0.16s; }
+        .loader-modern span:nth-child(3) { animation-delay: 0s; }
+
+        @keyframes wave {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* ===== MESSAGE AREA ===== */
+        .msg-area {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px;
+            border-radius: 40px;
+            transition: all 0.2s;
+            word-break: break-word;
+        }
+
+        /* ===== LINKS ===== */
+        .link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 0.85rem;
+            color: #5b527a;
+        }
+
+        .link a {
+            color: var(--coral);
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .link a:hover {
+            border-bottom-color: var(--coral);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .glass-card {
+                padding: 1.5rem 1.2rem;
+                border-radius: 1.5rem;
+            }
+            .input {
+                padding: 12px 40px 12px 14px;
+                font-size: 0.9rem;
+            }
+            .btn-glow {
+                padding: 12px;
+                font-size: 1rem;
+            }
+            .logo-area i {
+                font-size: 1.8rem;
+            }
+            .logo-area h1 {
+                font-size: 1.4rem;
+            }
+            .role-option {
+                font-size: 0.65rem;
+                padding: 4px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0.8rem;
+            }
+            .glass-card {
+                padding: 1.2rem 1rem;
+            }
+            .input {
+                padding: 11px 38px 11px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== ANIMATED BACKGROUND ===== -->
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- ===== FLOATING ICONS ===== -->
+    <div class="floating-icons">
+        <i class="fas fa-calculator"></i>
+        <i class="fas fa-chalkboard-user"></i>
+        <i class="fas fa-shapes"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-rocket"></i>
+    </div>
+
+    <!-- ===== MAIN CARD ===== -->
+    <div class="glass-card">
+        <!-- Logo -->
+        <div class="logo-area">
+            <i class="fas fa-graduation-cap"></i>
+            <h1>ناجح</h1>
+        </div>
+
+        <h2>
+            <i class="fas fa-key"></i>
+            تسجيل الدخول
+        </h2>
+        <div style="text-align: center;">
+            <span class="sub">مرحباً بعودتك! سجل الدخول إلى حسابك</span>
+        </div>
+
+        <!-- Role Selector -->
+        <div class="role-selector">
+            <button class="role-option active" data-role="student">
+                <i class="fas fa-user-graduate"></i> طالب
+            </button>
+            <button class="role-option" data-role="teacher">
+                <i class="fas fa-chalkboard-teacher"></i> مدرس
+            </button>
+            <button class="role-option" data-role="parent">
+                <i class="fas fa-users"></i> ولي أمر
+            </button>
+            <button class="role-option" data-role="admin">
+                <i class="fas fa-user-cog"></i> أدمن
+            </button>
+        </div>
+
+        <div class="input-group">
+            <i class="fas fa-envelope"></i>
+            <input type="text" id="loginContact" class="input" placeholder="البريد الإلكتروني أو رقم الهاتف" autocomplete="off">
+        </div>
+
+        <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="loginPassword" class="input" placeholder="كلمة المرور" autocomplete="off">
+            <button class="toggle-pass" id="togglePassword" type="button">
+                <i class="fas fa-eye"></i>
+            </button>
+        </div>
+
+        <button class="btn-glow" id="loginBtn">
+            <i class="fas fa-sign-in-alt"></i>
+            دخول
+            <i class="fas fa-arrow-left"></i>
+        </button>
+
+        <!-- Loader -->
+        <div class="loader-modern" id="loaderModern">
+            <span></span><span></span><span></span>
+            <span style="color:var(--coral); margin-right:6px; font-weight:700;">جاري التحقق...</span>
+        </div>
+
+        <div class="msg-area" id="msg"></div>
+
+        <div class="link">
+            <i class="fas fa-user-plus"></i> ليس لديك حساب؟
+            <a href="register.html">إنشاء حساب جديد</a>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- 🔥 CODE READY FOR BACKEND (PYTHON/DJANGO/FASTAPI)               -->
+    <!-- ================================================================ -->
+    <script>
+        (function() {
+            // ========== ELEMENTS ==========
+            const contactInput = document.getElementById('loginContact');
+            const passwordInput = document.getElementById('loginPassword');
+            const loginBtn = document.getElementById('loginBtn');
+            const loaderDiv = document.getElementById('loaderModern');
+            const msgDiv = document.getElementById('msg');
+            const togglePassBtn = document.getElementById('togglePassword');
+            const roleOptions = document.querySelectorAll('.role-option');
+
+            let selectedRole = 'student';
+
+            // ========== SHOW MESSAGE ==========
+            function showMessage(text, isSuccess = false) {
+                msgDiv.innerHTML = isSuccess ?
+                    `<i class="fas fa-check-circle"></i> ${text}` :
+                    `<i class="fas fa-exclamation-triangle"></i> ${text}`;
+
+                msgDiv.style.color = isSuccess ? '#10b981' : '#ef4444';
+                msgDiv.style.background = isSuccess ?
+                    'rgba(16,185,129,0.1)' :
+                    'rgba(239,68,68,0.1)';
+                msgDiv.style.borderRadius = '40px';
+                msgDiv.style.padding = '8px 12px';
+
+                if (!isSuccess) {
+                    setTimeout(() => {
+                        if (msgDiv.innerHTML.includes(text)) {
+                            msgDiv.style.background = 'transparent';
+                            msgDiv.innerHTML = '';
+                        }
+                    }, 5000);
+                }
+            }
+
+            function clearMessage() {
+                msgDiv.innerHTML = '';
+                msgDiv.style.background = 'transparent';
+            }
+
+            // ========== ROLE SELECTOR ==========
+            roleOptions.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    roleOptions.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    selectedRole = this.dataset.role;
+                    clearMessage();
+                });
+            });
+
+            // ========== PASSWORD TOGGLE ==========
+            togglePassBtn.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    passwordInput.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+
+            // ================================================================
+            //  🔥 LOGIN FUNCTION - READY FOR BACKEND (PYTHON)
+            //  👨‍💻 FOR BACKEND DEVELOPER:
+            //  Replace the fetch URL and implement your Python API endpoint.
+            //  Use Django REST, FastAPI, or Flask.
+            // ================================================================
+            function loginUser() {
+                clearMessage();
+
+                const email = contactInput.value.trim();
+                const password = passwordInput.value;
+
+                if (!email || !password) {
+                    showMessage("❌ من فضلك أدخل البريد وكلمة المرور");
+                    return;
+                }
+
+                // ============================================================
+                // 🔥 BACKEND INTEGRATION - PYTHON (Django / FastAPI / Flask)
+                // ============================================================
+                /*
+                // ===== EXAMPLE: FASTAPI =====
+                const BASE_URL = "https://localhost:7057/api";
+                fetch(`${BASE_URL}/auth/login`, {
+                    method: "POST",
+                    headers: { 
+                        "Content-Type": "application/json" 
+                    },
+                    body: JSON.stringify({ 
+                        email: email, 
+                        password: password,
+                        role: selectedRole 
+                    })
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        return response.json().then(err => { throw new Error(err.detail || 'فشل تسجيل الدخول'); });
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Save token & user data
+                    localStorage.setItem("token", data.access_token);
+                    localStorage.setItem("userName", data.user.name);
+                    localStorage.setItem("userRole", data.user.role);
+                    localStorage.setItem("userId", data.user.id);
+
+                    showMessage(`✅ مرحباً ${data.user.name}! تم تسجيل الدخول بنجاح`, true);
+                    
+                    // Redirect based on role
+                    setTimeout(() => {
+                        if (data.user.role === 'admin') {
+                            window.location.href = "admin-dashboard.html";
+                        } else if (data.user.role === 'teacher') {
+                            window.location.href = "teacher-dashboard.html";
+                        } else if (data.user.role === 'parent') {
+                            window.location.href = "parent-dashboard.html";
+                        } else {
+                            window.location.href = "dashboard.html";
+                        }
+                    }, 1000);
+                })
+                .catch(error => {
+                    showMessage(`❌ ${error.message}`);
+                })
+                .finally(() => {
+                    loaderDiv.style.display = 'none';
+                    loginBtn.disabled = false;
+                });
+
+                loaderDiv.style.display = 'flex';
+                loginBtn.disabled = true;
+                */
+
+                // ============================================================
+                // 📌 EXAMPLE: PYTHON BACKEND CODE (Django)
+                // ============================================================
+                /*
+                # views.py (Django)
+                from django.contrib.auth import authenticate, login
+                from django.http import JsonResponse
+                from django.views.decorators.csrf import csrf_exempt
+                import json
+
+                @csrf_exempt
+                def api_login(request):
+                    if request.method != 'POST':
+                        return JsonResponse({'error': 'Method not allowed'}, status=405)
+                    
+                    try:
+                        data = json.loads(request.body)
+                        email = data.get('email')
+                        password = data.get('password')
+                        role = data.get('role', 'student')
+                        
+                        # Authenticate user
+                        user = authenticate(request, username=email, password=password)
+                        if user is not None:
+                            login(request, user)
+                            
+                            # Check if user has the selected role
+                            if role == 'admin' and not user.is_staff:
+                                return JsonResponse({'detail': 'غير مصرح بهذا الدور'}, status=403)
+                            
+                            return JsonResponse({
+                                'access_token': 'your_jwt_token_here',
+                                'user': {
+                                    'id': user.id,
+                                    'name': user.get_full_name(),
+                                    'email': user.email,
+                                    'role': 'admin' if user.is_staff else role
+                                }
+                            })
+                        else:
+                            return JsonResponse({'detail': 'البريد الإلكتروني أو كلمة المرور غير صحيحة'}, status=401)
+                    except Exception as e:
+                        return JsonResponse({'detail': str(e)}, status=500)
+                */
+
+                // ============================================================
+                // 📌 EXAMPLE: PYTHON BACKEND CODE (FastAPI)
+                // ============================================================
+                /*
+                # main.py (FastAPI)
+                from fastapi import FastAPI, HTTPException, Depends
+                from pydantic import BaseModel
+                from typing import Optional
+                import jwt
+                from datetime import datetime, timedelta
+
+                app = FastAPI()
+
+                class LoginRequest(BaseModel):
+                    email: str
+                    password: str
+                    role: Optional[str] = "student"
+
+                class LoginResponse(BaseModel):
+                    access_token: str
+                    user: dict
+
+                @app.post("/api/auth/login", response_model=LoginResponse)
+                async def login(request: LoginRequest):
+                    # TODO: Implement your authentication logic
+                    # 1. Check if user exists in database
+                    # 2. Verify password
+                    # 3. Generate JWT token
+                    # 4. Return user data
+                    
+                    # Example (replace with real logic):
+                    if request.email == "admin@najeh.com" and request.password == "password":
+                        token = jwt.encode(
+                            {"sub": request.email, "exp": datetime.utcnow() + timedelta(hours=24)},
+                            "your_secret_key",
+                            algorithm="HS256"
+                        )
+                        return LoginResponse(
+                            access_token=token,
+                            user={
+                                "id": 1,
+                                "name": "مدير النظام",
+                                "email": request.email,
+                                "role": request.role
+                            }
+                        )
+                    else:
+                        raise HTTPException(status_code=401, detail="بيانات الدخول غير صحيحة")
+                */
+
+                // ============================================================
+                // 📌 DEMO MODE - Replace with real backend
+                // ============================================================
+                loaderDiv.style.display = 'flex';
+                loginBtn.disabled = true;
+
+                setTimeout(() => {
+                    loaderDiv.style.display = 'none';
+                    loginBtn.disabled = false;
+
+                    // Save demo data
+                    localStorage.setItem("userName", email.split('@')[0] || "مستخدم");
+                    localStorage.setItem("userRole", selectedRole);
+                    localStorage.setItem("token", "demo_token_12345");
+                    localStorage.setItem("lastEmail", email);
+
+                    showMessage(`✅ مرحباً! تم تسجيل الدخول بنجاح`, true);
+
+                    setTimeout(() => {
+                        window.location.href = "dashboard.html";
+                    }, 1000);
+
+                }, 1500);
+            }
+
+            // ========== EVENTS ==========
+            loginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                loginUser();
+            });
+
+            [contactInput, passwordInput].forEach(inp => {
+                inp.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        loginUser();
+                    }
+                });
+                inp.addEventListener('input', () => clearMessage());
+            });
+
+            // ========== LOAD SAVED DATA ==========
+            const savedEmail = localStorage.getItem('lastEmail');
+            if (savedEmail) {
+                contactInput.value = savedEmail;
+            }
+
+            console.log("✅ صفحة تسجيل الدخول جاهزة للباك اند (Python)");
+            console.log("📌 الدور المحدد:", selectedRole);
+            console.log("📌 البريد المحفوظ:", savedEmail || "لا يوجد");
+        })();
+    </script>
+
+</body>
+</html>
